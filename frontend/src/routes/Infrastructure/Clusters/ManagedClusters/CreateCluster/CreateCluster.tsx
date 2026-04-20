@@ -1,6 +1,12 @@
 /* Copyright Contributors to the Open Cluster Management project */
 import { css } from '@emotion/css'
-import { Modal, ModalVariant, PageSection } from '@patternfly/react-core'
+import {
+	PageSection
+} from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import Handlebars from 'handlebars'
 import { cloneDeep, get, keyBy, set } from 'lodash'
 import 'monaco-editor/esm/vs/basic-languages/yaml/yaml.contribution.js'
@@ -663,7 +669,7 @@ export default function CreateCluster(props: { infrastructureType: ClusterInfras
     >
       <AcmErrorBoundary>
         <AcmPageContent id="create-cluster">
-          <PageSection variant="light" isFilled type="wizard">
+          <PageSection hasBodyWrapper={false}  isFilled type="wizard">
             <WarningContext.Provider value={warning}>
               <HypershiftAgentContext.Provider value={hypershiftValues}>
                 <Modal

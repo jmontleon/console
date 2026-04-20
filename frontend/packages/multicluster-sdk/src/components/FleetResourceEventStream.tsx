@@ -252,7 +252,7 @@ export const FleetResourceEventStream: FC<FleetResourceEventStreamProps> = ({ re
 
   return (
     <>
-      <PageSection>
+      <PageSection hasBodyWrapper={false}>
         <div className="co-sysevent-stream">
           <div className="co-sysevent-stream__status">
             <div className="co-sysevent-stream__timeline__btn-text">{statusBtnTxt}</div>

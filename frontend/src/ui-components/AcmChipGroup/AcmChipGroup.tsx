@@ -1,6 +1,10 @@
 /* Copyright Contributors to the Open Cluster Management project */
 
-import { Chip, ChipGroup, ChipProps, ChipGroupProps } from '@patternfly/react-core'
+import {
+	Label, LabelGroup, ChipProps,
+	ChipGroupProps
+} from '@patternfly/react-core';
+
 import { useTranslation } from '../../lib/acm-i18next'
 
 export function AcmChipGroup(
@@ -18,14 +22,14 @@ export function AcmChipGroup(
   } = props
   const { t } = useTranslation()
   return (
-    <ChipGroup
+    <LabelGroup
       closeBtnAriaLabel={closeBtnAriaLabel ?? t('Clear all')}
       collapsedText={collapsedText ?? t('{{remaining}} more', { remaining: '${remaining}' })}
       expandedText={expandedText ?? t('Show less')}
       {...otherProps}
     >
       {children}
-    </ChipGroup>
+    </LabelGroup>
   )
 }
 
@@ -33,8 +37,8 @@ export function AcmChip(props: Omit<ChipProps, 'ref'>) {
   const { children, ...otherProps } = props
   const { t } = useTranslation()
   return (
-    <Chip closeBtnAriaLabel={t('Close')} {...otherProps}>
+    <Label variant="outline" closeBtnAriaLabel={t('Close')} {...otherProps}>
       {children}
-    </Chip>
+    </Label>
   )
 }

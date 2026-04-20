@@ -8,7 +8,7 @@ import {
   FlexItem,
   PageSection,
   Spinner,
-  Text,
+  Content,
   Tooltip,
 } from '@patternfly/react-core'
 import { OutlinedQuestionCircleIcon, SyncAltIcon } from '@patternfly/react-icons'
@@ -365,7 +365,7 @@ export function ApplicationDetailsPageContent() {
       <SyncResourceModal {...modalProps} />
       <SyncArgoCDModal {...argoAppModalProps} />
       <DrawerShapes />
-      <PageSection>
+      <PageSection hasBodyWrapper={false}>
         <div className="overview-cards-container">
           <AcmDescriptionList title={t('Details')} leftItems={leftItems} rightItems={rightItems}></AcmDescriptionList>
         </div>
@@ -587,7 +587,7 @@ function createSourceCards(
               />
             </div>
             <div className="sub-card-content">
-              <Text>{appRepo?.pathName}</Text>
+              <Content component="p">{appRepo?.pathName}</Content>
             </div>
           </CardBody>
         </Card>

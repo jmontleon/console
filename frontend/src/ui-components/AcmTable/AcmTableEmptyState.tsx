@@ -5,13 +5,11 @@ import {
   EmptyState,
   EmptyStateBody,
   EmptyStateVariant,
-  EmptyStateIcon,
   Split,
   SplitItem,
   Toolbar,
   ToolbarContent,
   ToolbarItem,
-  EmptyStateHeader,
   EmptyStateFooter,
 } from '@patternfly/react-core'
 import SearchIcon from '@patternfly/react-icons/dist/js/icons/search-icon'
@@ -24,8 +22,7 @@ export interface AcmTableEmptyStateProps {
 
 export function AcmTableEmptyState(props: { title: string; message: string; action?: string }) {
   return (
-    <EmptyState variant={EmptyStateVariant.sm}>
-      <EmptyStateHeader titleText={<>{props.title}</>} icon={<EmptyStateIcon icon={SearchIcon} />} headingLevel="h2" />
+    <EmptyState  headingLevel="h2" icon={SearchIcon}  titleText={<>{props.title}</>} variant={EmptyStateVariant.sm}>
       <EmptyStateBody>{props.message}</EmptyStateBody>
       <EmptyStateFooter>
         <EmptyStateBody>

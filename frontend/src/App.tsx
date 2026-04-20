@@ -15,13 +15,13 @@ import {
   MenuToggle,
   DropdownItem,
   Masthead,
-  MastheadBrand,
+  MastheadLogo,
   MastheadContent,
-  MastheadToggle,
+  MastheadToggle, MastheadBrand,
   PageToggleButton,
   Flex,
 } from '@patternfly/react-core'
-import { BarsIcon, CaretDownIcon } from '@patternfly/react-icons'
+import { CaretDownIcon } from '@patternfly/react-icons'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import React, { lazy, ReactNode, Suspense, useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom-v5-compat'
@@ -272,7 +272,7 @@ export default function App() {
     <PluginDataContextProvider value={pluginDataContextValue}>
       <BrowserRouter>
         <Page
-          header={<AppHeader />}
+          masthead={<AppHeader />}
           sidebar={<AppSidebar routes={routes} />}
           isManagedSidebar
           defaultManagedSidebarIsOpen={true}
@@ -319,17 +319,17 @@ function AppHeader() {
     <Masthead style={{ gridTemplateColumns: '1fr auto' }}>
       <Flex>
         <MastheadToggle>
-          <PageToggleButton
+          <PageToggleButton isHamburgerButton
             variant="plain"
             aria-label="Global navigation"
             isSidebarOpen={isNavOpen}
             onSidebarToggle={toggleNav}
             id="vertical-nav-toggle"
           >
-            <BarsIcon />
+            
           </PageToggleButton>
         </MastheadToggle>
-        <MastheadBrand>
+        <MastheadBrand data-codemods><MastheadLogo data-codemods>
           <div style={{ display: 'flex', gap: 8, alignItems: 'start' }}>
             <div style={{ color: 'white' }}>
               <Title headingLevel="h4" style={{ fontWeight: 'bold', lineHeight: 1.2 }}>
@@ -340,7 +340,7 @@ function AppHeader() {
               </Title>
             </div>
           </div>
-        </MastheadBrand>
+        </MastheadLogo></MastheadBrand>
         <MastheadContent style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
           {process.env.NODE_ENV === 'development' && <ThemeSwitcher />}
           <UserDropdown />

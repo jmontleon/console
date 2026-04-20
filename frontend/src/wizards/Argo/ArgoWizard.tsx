@@ -1,17 +1,18 @@
 /* Copyright Contributors to the Open Cluster Management project */
 
 import {
-  Button,
-  Flex,
-  FlexItem,
-  TextContent,
-  Text,
-  ToggleGroup,
-  ToggleGroupItem,
-  TextVariants,
-  ModalVariant,
-  Modal,
-} from '@patternfly/react-core'
+	Button,
+	Flex,
+	FlexItem,
+	Content,
+	ToggleGroup,
+	ToggleGroupItem,
+	ContentVariants
+} from '@patternfly/react-core';
+import {
+	ModalVariant,
+	Modal
+} from '@patternfly/react-core/deprecated';
 import { ExternalLinkAltIcon } from '@patternfly/react-icons'
 import { Fragment, ReactNode, useMemo, useState } from 'react'
 import {
@@ -476,10 +477,10 @@ export function ArgoWizard(props: ArgoWizardProps) {
                 disabled={disableForm}
                 labelHelp={
                   <Fragment>
-                    <Text>{t('Register a set of one or more managed clusters to Red Hat OpenShift GitOps.')}</Text>
-                    <TextContent>
-                      <Text
-                        component={TextVariants.a}
+                    <Content component="p">{t('Register a set of one or more managed clusters to Red Hat OpenShift GitOps.')}</Content>
+                    <Content>
+                      <Content
+                        component={ContentVariants.a}
                         isVisitedLink
                         href={DOC_LINKS.GITOPS_CONFIG}
                         target="_blank"
@@ -492,8 +493,8 @@ export function ArgoWizard(props: ArgoWizardProps) {
                         }}
                       >
                         {t('View documentation')} <ExternalLinkAltIcon />
-                      </Text>
-                    </TextContent>
+                      </Content>
+                    </Content>
                   </Fragment>
                 }
                 options={props.argoServers}

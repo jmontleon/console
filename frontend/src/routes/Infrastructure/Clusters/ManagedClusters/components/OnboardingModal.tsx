@@ -1,6 +1,15 @@
 /* Copyright Contributors to the Open Cluster Management project */
 
-import { Card, CardBody, Grid, GridItem, ModalVariant, Text } from '@patternfly/react-core'
+import {
+	Card,
+	CardBody,
+	Grid,
+	GridItem,
+	Content
+} from '@patternfly/react-core';
+import {
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { useContext, useMemo } from 'react'
 import { Link } from 'react-router-dom-v5-compat'
 import { useTranslation, Trans } from '../../../../../lib/acm-i18next'
@@ -77,8 +86,8 @@ export function OnboardingModal(props: IOnboardingModalProps) {
             </span>
           </div>
           <div className="pf-v5-u-color-400" style={{ fontSize: '14px', paddingTop: '8px' }}>
-            <Text>{t('Create and manage a fleet of clusters with ease using this all clusters view. ')}</Text>
-            <Text>{t('To access a single cluster you can select it from the cluster list table.')}</Text>
+            <Content component="p">{t('Create and manage a fleet of clusters with ease using this all clusters view. ')}</Content>
+            <Content component="p">{t('To access a single cluster you can select it from the cluster list table.')}</Content>
           </div>
           <div className="pf-v5-u-color-100" style={{ fontSize: '16px', paddingTop: '1em' }}>
             {t('How would you like to create your cluster?')}
@@ -89,7 +98,7 @@ export function OnboardingModal(props: IOnboardingModalProps) {
         {cards.map((card) => (
           <GridItem key={card.id} span={4} style={card.style}>
             <Link key={card.id} to={card.link} style={{ color: 'inherit', textDecoration: 'none' }}>
-              <Card id={card.id} key={card.id} isSelectable isFlat>
+              <Card id={card.id} key={card.id} isSelectable >
                 <CardBody style={{ minHeight: '160px' }}>
                   <div
                     className="pf-v5-u-color-100"
@@ -108,7 +117,7 @@ export function OnboardingModal(props: IOnboardingModalProps) {
             </Link>
           </GridItem>
         ))}
-        <GridItem style={{ backgroundColor: 'var(--pf-v5-global--BackgroundColor--200)' }}>
+        <GridItem style={{ backgroundColor: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--BackgroundColor--200 */ }}>
           <div className="onboarding-modal-footer">
             <AcmExpandableSection
               label={t('Want to learn more?')}

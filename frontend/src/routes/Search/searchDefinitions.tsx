@@ -2,7 +2,7 @@
 // Copyright (c) 2021 Red Hat, Inc.
 // Copyright Contributors to the Open Cluster Management project
 
-import { ButtonProps, Icon, Label, Popover, Text, TextContent, TextVariants } from '@patternfly/react-core'
+import { ButtonProps, Icon, Label, Popover, Content, ContentVariants } from '@patternfly/react-core'
 import { CheckCircleIcon, ExclamationCircleIcon, ExternalLinkAltIcon } from '@patternfly/react-icons'
 import _ from 'lodash'
 import queryString from 'query-string'
@@ -868,9 +868,9 @@ function AddColumn(key: string, localizedColumnName: string): SearchColumnDefini
             <>
               {item?.cluster ?? '-'}
               {item?.managedHub && (
-                <TextContent>
-                  <Text component={TextVariants.small}>{item.managedHub}</Text>
-                </TextContent>
+                <Content>
+                  <Content component={ContentVariants.small}>{item.managedHub}</Content>
+                </Content>
               )}
             </>
           )

@@ -4,7 +4,6 @@ import {
   Card,
   EmptyState,
   EmptyStateVariant,
-  EmptyStateIcon,
   EmptyStateBody,
   ExpandableSection,
   Title,
@@ -12,8 +11,7 @@ import {
   ClipboardCopy,
   ClipboardCopyVariant,
   Bullseye,
-  EmptyStateHeader,
-} from '@patternfly/react-core'
+  } from '@patternfly/react-core'
 import { ExclamationTriangleIcon } from '@patternfly/react-icons'
 import { css } from '@emotion/css'
 import { Component } from 'react'
@@ -80,12 +78,7 @@ export class AcmErrorBoundary extends Component<
     if (this.state.hasError) {
       return (
         <Card className={card}>
-          <EmptyState className={emptyState} variant={EmptyStateVariant.lg}>
-            <EmptyStateHeader
-              titleText="Uh oh, something went wrong..."
-              icon={<EmptyStateIcon icon={ExclamationTriangleIcon} />}
-              headingLevel="h4"
-            />
+          <EmptyState  headingLevel="h4" icon={ExclamationTriangleIcon}  titleText="Uh oh, something went wrong..." className={emptyState} variant={EmptyStateVariant.lg}>
             <EmptyStateBody className={emptyStateBody}>
               <Bullseye className={actions}>{this.props.actions}</Bullseye>
               <ExpandableSection toggleText="See error details...">

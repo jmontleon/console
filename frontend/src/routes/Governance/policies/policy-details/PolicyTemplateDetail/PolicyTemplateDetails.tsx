@@ -243,7 +243,7 @@ export function PolicyTemplateDetails() {
           case 'inapplicable':
             violationCell = (
               <div>
-                <ExclamationTriangleIcon color="var(--pf-v5-global--warning-color--100)" /> {t('Inapplicable')}
+                <ExclamationTriangleIcon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--warning-color--100 */ /> {t('Inapplicable')}
               </div>
             )
             break
@@ -418,11 +418,11 @@ export function PolicyTemplateDetails() {
   return (
     <div>
       {(vapb.err || kyvernoRelated.err) && (
-        <PageSection style={{ paddingBottom: '0' }}>
+        <PageSection hasBodyWrapper={false} style={{ paddingBottom: '0' }}>
           <AcmAlert variant="danger" title={vapb.err ?? kyvernoRelated.err} isInline noClose />
         </PageSection>
       )}
-      <PageSection style={{ paddingBottom: '0' }}>
+      <PageSection hasBodyWrapper={false} style={{ paddingBottom: '0' }}>
         <AcmDescriptionList
           id={'template-details-section'}
           title={kind + ' ' + t('details')}
@@ -432,7 +432,7 @@ export function PolicyTemplateDetails() {
           xl2={4}
         />
       </PageSection>
-      <PageSection>
+      <PageSection hasBodyWrapper={false}>
         <Card>
           <CardTitle>{isVAPB ? t('Parameter resources') : t('Related resources')}</CardTitle>
           <CardBody>

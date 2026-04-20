@@ -757,7 +757,7 @@ class ControlPanel extends React.Component {
       this.props.handleGroupChange(control, controlData, this.creationView, inx)
     }
     return (
-      <Button
+      <Button icon={<TrashIcon />}
         variant="plain"
         className="creation-view-controls-delete-button"
         tabIndex="0"
@@ -765,9 +765,7 @@ class ControlPanel extends React.Component {
         aria-label={deletePrompt}
         onClick={handleGroupChange}
         size="sm"
-      >
-        <TrashIcon />
-      </Button>
+       />
     )
   }
 

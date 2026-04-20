@@ -8,7 +8,7 @@ import {
   DescriptionListTerm,
   Icon,
   Stack,
-  Text,
+  Content,
 } from '@patternfly/react-core'
 import { CheckCircleIcon, ExclamationCircleIcon, ExclamationTriangleIcon } from '@patternfly/react-icons'
 import { useMemo, useState } from 'react'
@@ -195,7 +195,7 @@ export function AutomationDetailsSidebar(props: {
                 <ClusterPolicyViolationIcons risks={govData.clusterRisks} />
               ) : (
                 <div>
-                  <ExclamationTriangleIcon color="var(--pf-v5-global--warning-color--100)" /> {'No status'}
+                  <ExclamationTriangleIcon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--warning-color--100 */ /> {'No status'}
                 </div>
               )}
             </DescriptionListDescription>
@@ -265,13 +265,13 @@ export function AutomationDetailsSidebar(props: {
               items: [policyAutomationMatch],
               emptyState: undefined, // there is always 1 item supplied
               description: (
-                <Text>
+                <Content component="p">
                   <Trans
                     i18nKey="Deleting <italic>{{policyAutomation}}</italic> is irreversible. Any associated Ansible job will be deleted."
                     values={{ policyAutomation: policyAutomationMatch.metadata.name! }}
                     components={{ italic: <em /> }}
                   />
-                </Text>
+                </Content>
               ),
               keyFn: (policyAutomationMatch: PolicyAutomation) => policyAutomationMatch.metadata.uid as string,
               actionFn: (policyAutomationMatch) => {

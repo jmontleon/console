@@ -1,6 +1,13 @@
 /* Copyright Contributors to the Open Cluster Management project */
 import { css } from '@emotion/css'
-import { ExpandableSection, ModalVariant, Button, ButtonVariant } from '@patternfly/react-core'
+import {
+	ExpandableSection,
+	Button,
+	ButtonVariant
+} from '@patternfly/react-core';
+import {
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { Table /* data-codemods */, Tbody, Td, Th, Thead, Tr } from '@patternfly/react-table'
 import { ClusterCurator, ClusterCuratorAnsibleJob, Curation, CuratorAction, curatorActionHasJobs } from '../resources'
 import { AcmModal } from '../ui-components'
@@ -184,7 +191,7 @@ export function TemplateLinkOut(props: { templateCurator?: ClusterCurator }) {
   }
   return (
     <div>
-      <Button isInline variant={ButtonVariant.link}>
+      <Button icon={<ExternalLinkAltIcon style={{ marginLeft: '6px', verticalAlign: 'middle' }} className={externalLinkIcon} />} isInline variant={ButtonVariant.link}>
         <a
           target="_blank"
           rel="noopener noreferrer"
@@ -196,7 +203,7 @@ export function TemplateLinkOut(props: { templateCurator?: ClusterCurator }) {
         >
           {t('View {{templateName}}', { templateName: templateCurator.metadata.name })}
         </a>
-        <ExternalLinkAltIcon style={{ marginLeft: '6px', verticalAlign: 'middle' }} className={externalLinkIcon} />
+        
       </Button>
     </div>
   )

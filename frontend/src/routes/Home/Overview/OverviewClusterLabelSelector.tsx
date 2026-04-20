@@ -1,5 +1,10 @@
 /* Copyright Contributors to the Open Cluster Management project */
-import { Button, Chip, ChipGroup, PageSection, SelectOption } from '@patternfly/react-core'
+import {
+	Label, LabelGroup, Button,
+	PageSection,
+	SelectOption
+} from '@patternfly/react-core';
+
 import { FilterIcon } from '@patternfly/react-icons'
 import { Dispatch, SetStateAction, useMemo, useState } from 'react'
 import { useTranslation } from '../../../lib/acm-i18next'
@@ -74,7 +79,7 @@ export default function OverviewClusterLabelSelector(props: {
   }
 
   return (
-    <PageSection variant={'light'}>
+    <PageSection hasBodyWrapper={false} >
       <div style={{ display: 'flex', flexDirection: 'row' }}>
         <AcmSelectBase
           id="cluster-label-key"
@@ -125,13 +130,13 @@ export default function OverviewClusterLabelSelector(props: {
           {Object.keys(selectedClusterLabels).map((label) => {
             return (
               <div key={label} style={{ marginTop: '0.5rem', marginRight: '.5rem' }}>
-                <ChipGroup key={label} categoryName={label} isClosable onClick={() => deleteChipGroup(label)}>
+                <LabelGroup key={label} categoryName={label} isClosable onClick={() => deleteChipGroup(label)}>
                   {selectedClusterLabels[label].map((value) => (
-                    <Chip key={value} onClick={() => deleteChip(label, value)}>
+                    <Label variant="outline" key={value} onClose={() => deleteChip(label, value)}>
                       {value}
-                    </Chip>
+                    </Label>
                   ))}
-                </ChipGroup>
+                </LabelGroup>
               </div>
             )
           })}

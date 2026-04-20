@@ -3,10 +3,8 @@
 import {
   EmptyState,
   EmptyStateBody,
-  EmptyStateIcon,
   Title,
   EmptyStateActions,
-  EmptyStateHeader,
   EmptyStateFooter,
 } from '@patternfly/react-core'
 import { css } from '@emotion/css'
@@ -57,9 +55,8 @@ export function AcmPageProcess(props: AcmPageProccessProps) {
   return (
     <div className={container}>
       <AcmPageCard>
-        <EmptyState>
+        <EmptyState   icon={TrashIcon}  >
           {/* eslint-disable-next-line jsx-a11y/alt-text */}
-          <EmptyStateHeader icon={<EmptyStateIcon icon={TrashIcon} />} />
           <EmptyStateFooter>
             <div className={body}>
               <Title size="lg" headingLevel="h4">

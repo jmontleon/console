@@ -355,7 +355,7 @@ export default class TemplateEditor extends React.Component {
                 defaultSize="600px"
                 maxSize={maxSize}
                 minSize="200px"
-                colorVariant={DrawerColorVariant.light200}
+                colorVariant={DrawerColorVariant.secondary}
                 id="editor-drawer-panel"
               >
                 {showEditor && this.renderEditor()}
@@ -363,7 +363,7 @@ export default class TemplateEditor extends React.Component {
             }
           >
             <DrawerContentBody style={{ height: '100%' }}>
-              <PageSection isFilled type="wizard" style={{ height: '100%' }}>
+              <PageSection hasBodyWrapper={false} isFilled type="wizard" style={{ height: '100%' }}>
                 {this.renderControls(isLoaded)}
               </PageSection>
             </DrawerContentBody>
@@ -1232,7 +1232,7 @@ export default class TemplateEditor extends React.Component {
               key={`is${showEditor}`}
               isChecked={showEditor}
               label={i18n ? (editorReadOnly ? i18n('edit.yaml.on.ro') : i18n('edit.yaml.on')) : 'Show Yaml'}
-              labelOff={i18n ? i18n('edit.yaml.off') : 'Hide Yaml'}
+              
               onChange={handleToggle}
             />
           </div>,

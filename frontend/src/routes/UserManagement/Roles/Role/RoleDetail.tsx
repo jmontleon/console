@@ -3,7 +3,7 @@ import {
   Page,
   PageSection,
   Stack,
-  Text,
+  Content,
   DescriptionList,
   DescriptionListTerm,
   DescriptionListGroup,
@@ -39,9 +39,9 @@ const RoleDetail = () => {
   }
 
   return (
-    <PageSection>
-      <PageSection variant={'light'}>
-        <Text style={{ fontFamily: 'RedHatDisplay', marginBottom: '2rem' }}>{t('General information')}</Text>
+    <PageSection hasBodyWrapper={false}>
+      <PageSection hasBodyWrapper={false} >
+        <Content component="p" style={{ fontFamily: 'RedHatDisplay', marginBottom: '2rem' }}>{t('General information')}</Content>
         <Stack hasGutter>
           <DescriptionList isHorizontal={false}>
             <DescriptionListGroup>

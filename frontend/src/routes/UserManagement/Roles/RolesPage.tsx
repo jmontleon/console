@@ -33,7 +33,7 @@ const RolesPage = () => {
       }
     >
       <AcmPageContent id="roles">
-        <PageSection>
+        <PageSection hasBodyWrapper={false}>
           <RolesTable hiddenColumns={['radio']} />
         </PageSection>
       </AcmPageContent>

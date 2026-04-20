@@ -54,8 +54,8 @@ const sliceContent = (str: string, slice: number) => [str.slice(0, str.length - 
 const createTooltipContent = (children: React.ReactNode, content: string, isLink: boolean) => {
   // Helper to extract text content and create styled HTML
   const createStyledTooltipElement = (element: React.ReactElement): React.ReactElement => {
-    const PF_VAR_WHITE = 'var(--pf-v5-global--palette--white)'
-    const PF_VAR_LINK_COLOR = 'var(--pf-v5-global--link--Color)'
+    const PF_VAR_WHITE = "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--palette--white */
+    const PF_VAR_LINK_COLOR = "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--link--Color */
 
     if (React.isValidElement(element)) {
       const props = element.props as any

@@ -1,5 +1,5 @@
 /* Copyright Contributors to the Open Cluster Management project */
-import { Card, List, ListItem, Page, PageGroup, Text, TextContent, TextVariants } from '@patternfly/react-core'
+import { Card, List, ListItem, Page, PageGroup, Content, ContentVariants } from '@patternfly/react-core'
 import { ICatalogBreadcrumb, PageHeader } from '@stolostron/react-data-view'
 import * as React from 'react'
 import { useTranslation } from '../../../../../../../../../lib/acm-i18next'
@@ -49,10 +49,10 @@ const DocPage: React.FC<DocPageProps> = ({ listItems, breadcrumbs, onCancel, onB
           {listItems.map((item) => {
             return (
               <ListItem key={item.title} icon={<span className="ocm-icons">{listItems.indexOf(item) + 1}</span>}>
-                <TextContent>
-                  <Text component={TextVariants.h2}>{item.title}</Text>
+                <Content>
+                  <Content component={ContentVariants.h2}>{item.title}</Content>
                   {item.content}
-                </TextContent>
+                </Content>
               </ListItem>
             )
           })}

@@ -26,7 +26,7 @@ const buttonClass = css({
 })
 
 const highlightClass = css({
-  color: 'var(--pf-v5-global--link--Color)',
+  color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--link--Color */,
   textDecoration: 'underline',
   background: 'none',
   fontWeight: 600,
@@ -37,7 +37,7 @@ const highlightClass = css({
 })
 
 const linkClass = css({
-  color: 'var(--pf-v5-global--link--Color)',
+  color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--link--Color */,
   textDecoration: 'underline',
   background: 'none',
   fontWeight: 'normal',
@@ -270,9 +270,7 @@ const ToggleButton = ({ label, toggleEquality }: ToggleButtonProps) => {
   return (
     <div className={buttonDivClass}>
       <span>{prefix}</span>
-      <Button variant="plain" className={buttonClass} onClick={toggleEquality}>
-        {oper}
-      </Button>
+      <Button icon={oper} variant="plain" className={buttonClass} onClick={toggleEquality} />
       <span style={{ marginRight: '4px' }}>{suffix}</span>
     </div>
   )

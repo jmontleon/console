@@ -58,7 +58,7 @@ export function AcmNumberInput(props: AcmNumberInputProps) {
       isRequired={props.required}
       fieldId={props.id}
       hidden={props.hidden}
-      labelIcon={
+      labelHelp={
         /* istanbul ignore next */
         props.labelHelp ? (
           <Popover id={`${props.id}-label-help-popover`} headerContent={labelHelpTitle} bodyContent={labelHelp}>

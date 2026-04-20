@@ -258,7 +258,7 @@ export function EditorActionBar(
     <div
       id={'yaml-editor-action-wrapper'}
       style={{
-        borderTop: 'var(--pf-v5-global--BorderWidth--sm) solid var(--pf-v5-global--BorderColor--100)',
+        borderTop: "var(--pf-t--global--border--width--regular)",
       }}
     >
       {updateSuccess || updateError || stale ? (
@@ -487,7 +487,7 @@ export default function YAMLPage() {
 
   if (resourceError) {
     return (
-      <PageSection>
+      <PageSection hasBodyWrapper={false}>
         <Alert variant={'danger'} isInline={true} title={`${t('Error querying for resource:')} ${name}`}>
           {resourceError}
         </Alert>
@@ -495,14 +495,14 @@ export default function YAMLPage() {
     )
   } else if (resourceLoading) {
     return (
-      <PageSection>
+      <PageSection hasBodyWrapper={false}>
         <AcmLoadingPage />
       </PageSection>
     )
   }
 
   return (
-    <PageSection
+    <PageSection hasBodyWrapper={false}
       style={{
         position: 'relative',
         display: 'flex',

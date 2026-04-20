@@ -118,7 +118,7 @@ function StatusIcon(props: { type: StatusType }) {
       return <AcmIcon icon={AcmIconVariant.brokenlink} />
     case StatusType.pending:
       return (
-        <span style={{ color: 'var(--pf-v5-global--disabled-color--100)' }}>
+        <span style={{ color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--disabled-color--100 */ }}>
           <Icon isInline>
             <MinusCircleIcon />
           </Icon>
@@ -126,7 +126,7 @@ function StatusIcon(props: { type: StatusType }) {
       )
     case StatusType.sleep:
       return (
-        <span style={{ color: 'var(--pf-v5-global--palette--purple-500)' }}>
+        <span style={{ color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--palette--purple-500 */ }}>
           <Icon isInline>
             <AsleepIcon />
           </Icon>
@@ -134,7 +134,7 @@ function StatusIcon(props: { type: StatusType }) {
       )
     case StatusType.empty:
       return (
-        <span style={{ color: 'var(--pf-v5-global--disabled-color--100)' }}>
+        <span style={{ color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--disabled-color--100 */ }}>
           <Icon isInline>
             <ResourcesEmptyIcon />
           </Icon>
@@ -142,7 +142,7 @@ function StatusIcon(props: { type: StatusType }) {
       )
     case StatusType.draft:
       return (
-        <span style={{ color: 'var(--pf-v5-global--disabled-color--100)' }}>
+        <span style={{ color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--disabled-color--100 */ }}>
           <Icon isInline>
             <FileAltIcon />
           </Icon>
@@ -157,7 +157,7 @@ function StatusIcon(props: { type: StatusType }) {
     case 'unknown':
     default:
       return (
-        <span style={{ color: 'var(--pf-v5-global--disabled-color--100)' }}>
+        <span style={{ color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--disabled-color--100 */ }}>
           <Icon isInline>
             <UnknownIcon />
           </Icon>

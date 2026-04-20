@@ -14,7 +14,7 @@ const timestampClass = css({
   display: 'flex',
   justifyContent: 'flex-end',
   alignItems: 'center',
-  color: 'var(--pf-v5-global--Color--200)',
+  color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--Color--200 */,
   fontSize: '10px',
   lineHeight: '20px',
 

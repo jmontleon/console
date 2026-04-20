@@ -28,7 +28,7 @@ const ControlPanelFormGroup = (props: {
           label={!hideLabel && name}
           isRequired={validation.required}
           fieldId={controlId}
-          labelIcon={
+          labelHelp={
             /* istanbul ignore next */
             tooltip ? (
               <Popover id={`${controlId}-label-help-popover`} bodyContent={tooltip}>

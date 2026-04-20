@@ -2,7 +2,7 @@
 import { Button, ButtonVariant, Flex, FlexItem, PageSection, Popover, Stack, StackItem } from '@patternfly/react-core'
 import { CogIcon, InfoCircleIcon, OutlinedQuestionCircleIcon } from '@patternfly/react-icons'
 import { fitContent } from '@patternfly/react-table'
-import { global_palette_blue_300 as blueInfoColor } from '@patternfly/react-tokens/dist/js/global_palette_blue_300'
+import { t_temp_dev_tbd as blueInfoColor /* CODEMODS: you should update this color token, original v5 token was global_palette_blue_300 */ } from "@patternfly/react-tokens/dist/js/t_temp_dev_tbd"
 import {
   AcmButton,
   AcmEmptyState,
@@ -226,12 +226,12 @@ const InfraEnvironmentsPage: React.FC = () => {
             </>
           }
           actions={
-            <Button
+            <Button icon={<CogIcon />}
               isDisabled={!isStorage || !canUserAgentServiceConfig}
               variant={ButtonVariant.link}
               onClick={() => setIsCimConfigurationModalOpen(true)}
             >
-              <CogIcon />
+              
               &nbsp;{t('Configure host inventory settings')}
             </Button>
           }
@@ -239,7 +239,7 @@ const InfraEnvironmentsPage: React.FC = () => {
       }
     >
       <AcmPageContent id="infra-environments">
-        <PageSection>
+        <PageSection hasBodyWrapper={false}>
           <InfraEnvsTable
             infraEnvs={infraEnvs}
             agents={agents}

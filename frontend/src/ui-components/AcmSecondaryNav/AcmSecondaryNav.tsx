@@ -5,7 +5,7 @@ import { ReactNode } from 'react'
 
 export function AcmSecondaryNav(props: { children: ReactNode }) {
   return (
-    <Nav variant="tertiary">
+    <Nav variant="horizontal-subnav">
       <NavList>{props.children}</NavList>
     </Nav>
   )

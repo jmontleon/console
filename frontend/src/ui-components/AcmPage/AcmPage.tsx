@@ -10,14 +10,13 @@ import {
   LabelProps,
   Page,
   PageSection,
-  PageSectionVariants,
   Popover,
   PopoverProps,
   Split,
   SplitItem,
   Stack,
   StackItem,
-  TextContent,
+  Content,
   Title,
 } from '@patternfly/react-core'
 import { OutlinedQuestionCircleIcon } from '@patternfly/react-icons'
@@ -63,13 +62,13 @@ export interface AcmPageHeaderProps {
 
 export function AcmPageHeader(props: AcmPageHeaderProps) {
   return (
-    <PageSection variant={PageSectionVariants.light} padding={{ default: 'noPadding' }}>
+    <PageSection hasBodyWrapper={false}  padding={{ default: 'noPadding' }}>
       <Split>
         <SplitItem isFilled>
           <Stack hasGutter>
             <StackItem isFilled>
-              <PageSection
-                variant={PageSectionVariants.light}
+              <PageSection hasBodyWrapper={false}
+                
                 style={{
                   paddingBottom: props.navigation ? 'inherit' : undefined,
                   paddingTop: props.breadcrumb ? 'var(--pf-v5-c-page__main-breadcrumb--PaddingTop)' : undefined,
@@ -84,7 +83,7 @@ export function AcmPageHeader(props: AcmPageHeaderProps) {
                   <StackItem isFilled>
                     <Split hasGutter>
                       <SplitItem>
-                        <TextContent>
+                        <Content>
                           <Title headingLevel="h1">
                             {props.title}
                             {props.titleTooltip && (
@@ -99,20 +98,18 @@ export function AcmPageHeader(props: AcmPageHeaderProps) {
                                   props.popoverPosition ?? 'right'
                                 }
                               >
-                                <Button
+                                <Button icon={<OutlinedQuestionCircleIcon />}
                                   variant="plain"
                                   style={{
                                     padding: 0,
                                     marginLeft: '8px',
                                     verticalAlign: 'middle',
                                   }}
-                                >
-                                  <OutlinedQuestionCircleIcon />
-                                </Button>
+                                 />
                               </Popover>
                             )}
                           </Title>
-                        </TextContent>
+                        </Content>
                       </SplitItem>
                       {props.label && props.labelColor && (
                         <SplitItem>
@@ -142,7 +139,7 @@ export function AcmPageHeader(props: AcmPageHeaderProps) {
             </StackItem>
             {props.navigation && (
               <StackItem>
-                <PageSection variant={PageSectionVariants.light} type="nav" style={{ paddingTop: 0, paddingBottom: 0 }}>
+                <PageSection hasBodyWrapper={false}   style={{ paddingTop: 0, paddingBottom: 0 }}>
                   {props.navigation}
                 </PageSection>
               </StackItem>
@@ -151,7 +148,7 @@ export function AcmPageHeader(props: AcmPageHeaderProps) {
         </SplitItem>
         {(props.controls || props.actions || props.searchbar) && (
           <SplitItem>
-            <PageSection variant={PageSectionVariants.light} style={{ height: '100%' }}>
+            <PageSection hasBodyWrapper={false}  style={{ height: '100%' }}>
               <Stack hasGutter>
                 {props.searchbar && (
                   <SplitItem style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center' }}>
@@ -187,7 +184,7 @@ export function AcmPageHeader(props: AcmPageHeaderProps) {
 
 export function AcmPageCard(props: { children: ReactNode }) {
   return (
-    <PageSection>
+    <PageSection hasBodyWrapper={false}>
       <Card>
         <CardBody>{props.children}</CardBody>
       </Card>
@@ -238,7 +235,7 @@ export function AcmPageContent(props: AcmPageContentProps) {
           {(context) => (
             <Fragment>
               {context.alertInfos.length > 0 && (
-                <PageSection variant={props.variant} style={{ paddingBottom: 0 }}>
+                <PageSection hasBodyWrapper={false} variant={props.variant} style={{ paddingBottom: 0 }}>
                   <AcmAlertGroup isInline canClose />
                 </PageSection>
               )}

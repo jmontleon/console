@@ -107,7 +107,7 @@ const SnapshotDeadlineFormField: FC<{
           <HelperTextItem
             icon={
               validated === ValidatedOptions.error && (
-                <ExclamationCircleIcon color="var(--pf-v5-global--danger-color--100)" />
+                <ExclamationCircleIcon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--danger-color--100 */ />
               )
             }
             variant={validated}

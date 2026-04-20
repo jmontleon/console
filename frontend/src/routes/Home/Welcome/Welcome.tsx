@@ -1,5 +1,5 @@
 /* Copyright Contributors to the Open Cluster Management project */
-import { Card, CardBody, CardTitle, Page, PageSection, Stack, Text, Title } from '@patternfly/react-core'
+import { Card, CardBody, CardTitle, Page, PageSection, Stack, Content, Title } from '@patternfly/react-core'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom-v5-compat'
 import { AcmDynamicGrid } from '../../../components/AcmDynamicGrid'
@@ -129,8 +129,8 @@ export default function WelcomePage() {
 
   return (
     <Page>
-      <PageSection
-        variant="darker"
+      <PageSection hasBodyWrapper={false}
+        
         style={{ backgroundColor: '#333', backgroundImage: 'linear-gradient(to right, #333, #111)' }}
       >
         <div style={{ display: 'flex', gap: 64 }}>
@@ -138,22 +138,22 @@ export default function WelcomePage() {
             <Title headingLevel="h1">
               {t('Welcome!')} &nbsp; {t('Let’s get started.')}
             </Title>
-            <Text>
+            <Content component="p">
               {t(
                 'Red Hat Advanced Cluster Management for Kubernetes provides the tools and capabilities to address various challenges with managing multiple clusters and consoles, distributed business applications, and inconsistent security controls across Kubernetes clusters that are deployed on-premises, or across public clouds.'
               )}
-            </Text>
+            </Content>
           </div>
           {/* eslint-disable-next-line jsx-a11y/alt-text */}
           <img src={HeaderGraphic} style={{ height: '180px', paddingRight: 32 }} />
         </div>
       </PageSection>
-      <PageSection variant="default">
+      <PageSection hasBodyWrapper={false} variant="default">
         <AcmDynamicGrid minSize={600}>
           {cards.map((card) => (
             <Link key={card.title} to={card.link} style={{ color: 'inherit', textDecoration: 'none' }}>
               <Card
-                isRounded
+                
                 isLarge
                 isFullHeight
                 key={card.title}
@@ -171,18 +171,18 @@ export default function WelcomePage() {
           ))}
         </AcmDynamicGrid>
       </PageSection>
-      <PageSection variant="light">
+      <PageSection hasBodyWrapper={false} >
         <Stack hasGutter>
           <Title headingLevel="h2">{t('Easy, simple, and secure.')}</Title>
-          <Text>
+          <Content component="p">
             {t(
               'Easy to use and simple to understand, Red Hat Advanced Cluster Management for Kubernetes provides the following mission critical capabilities based on open source projects:'
             )}
-          </Text>
+          </Content>
           <div style={{ paddingTop: 16 }}>
             <AcmDynamicGrid minSize={400}>
               {capabilities.map((card) => (
-                <Card isRounded isFlat isFullHeight key={card.title}>
+                <Card   isFullHeight key={card.title}>
                   <CardTitle>{card.title}</CardTitle>
                   <CardBody>{card.description}</CardBody>
                 </Card>
@@ -191,14 +191,14 @@ export default function WelcomePage() {
           </div>
         </Stack>
       </PageSection>
-      <PageSection variant="default">
+      <PageSection hasBodyWrapper={false} variant="default">
         <Stack hasGutter>
           <Title headingLevel="h2">{t('Converse and connect.')}</Title>
           <AcmDynamicGrid minSize={400}>
             {connections.map((card) => (
               <a key={card.title} href={card.link} target="_blank" style={{ color: 'inherit', textDecoration: 'none' }}>
                 <Card
-                  isRounded
+                  
                   isFullHeight
                   key={card.title}
                   style={{ transition: 'box-shadow 0.25s', cursor: 'pointer' }}

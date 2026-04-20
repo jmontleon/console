@@ -30,17 +30,19 @@ import {
 } from '../../../../../../ui-components'
 import { SelectVariant } from '../../../../../../components/AcmSelectBase'
 import {
-  ActionGroup,
-  ButtonVariant,
-  ModalVariant,
-  PageSection,
-  Popover,
-  Split,
-  SplitItem,
-  ToggleGroup,
-  ToggleGroupItem,
-  SelectOption,
-} from '@patternfly/react-core'
+	ActionGroup,
+	ButtonVariant,
+	PageSection,
+	Popover,
+	Split,
+	SplitItem,
+	ToggleGroup,
+	ToggleGroupItem,
+	SelectOption
+} from '@patternfly/react-core';
+import {
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { OutlinedQuestionCircleIcon } from '@patternfly/react-icons'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from '../../../../../../lib/acm-i18next'
@@ -162,7 +164,7 @@ export function ClusterSetAccessManagement() {
 
   return (
     <AcmPageContent id="access-management">
-      <PageSection>
+      <PageSection hasBodyWrapper={false}>
         <BulkActionModal<ClusterRoleBinding> {...modalProps} />
         <AddUsersModal
           isOpen={addModalOpen}
@@ -472,7 +474,7 @@ function GroupUsersPopover(props: { group?: Group; useIcon?: boolean }) {
         >
           {props.useIcon ? (
             <OutlinedQuestionCircleIcon
-              style={{ width: '14px', fill: 'var(--pf-v5-global--link--Color)', paddingTop: '2px' }}
+              style={{ width: '14px', fill: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--link--Color */, paddingTop: '2px' }}
             />
           ) : (
             t('access.usersInGroup.view')

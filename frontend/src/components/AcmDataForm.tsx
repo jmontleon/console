@@ -1,71 +1,72 @@
 /* Copyright Contributors to the Open Cluster Management project */
 import {
-  ActionGroup,
-  ActionList,
-  ActionListGroup,
-  ActionListItem,
-  Alert,
-  AlertGroup,
-  Button,
-  Checkbox,
-  ClipboardCopyButton,
-  CodeBlock,
-  CodeBlockAction,
-  CodeBlockCode,
-  DataList,
-  DataListAction,
-  DataListCell,
-  DataListControl,
-  DataListDragButton,
-  DataListItem,
-  DataListItemCells,
-  DataListItemRow,
-  DescriptionList,
-  DescriptionListDescription,
-  DescriptionListGroup,
-  DescriptionListTerm,
-  Divider,
-  Drawer,
-  DrawerColorVariant,
-  DrawerContent,
-  DrawerContentBody,
-  DrawerPanelContent,
-  Flex,
-  Form,
-  FormFieldGroupExpandable,
-  FormFieldGroupHeader,
-  FormGroup,
-  FormSection,
-  Gallery,
-  InputGroup,
-  InputGroupItem,
-  NumberInput,
-  Page,
-  PageSection,
-  Popover,
-  Radio,
-  SelectGroup,
-  SelectOption,
-  Split,
-  SplitItem,
-  Stack,
-  StackItem,
-  Switch,
-  Text,
-  TextArea,
-  TextContent,
-  TextInput,
-  Tile,
-  Title,
-  Wizard,
-  WizardFooterType,
-  WizardFooterWrapper,
-  WizardHeader,
-  WizardStep,
-  WizardStepProps,
-  ToggleGroup,
-  ToggleGroupItem,
-} from '@patternfly/react-core'
+	ActionGroup,
+	ActionList,
+	ActionListGroup,
+	ActionListItem,
+	Alert,
+	AlertGroup,
+	Button,
+	Checkbox,
+	ClipboardCopyButton,
+	CodeBlock,
+	CodeBlockAction,
+	CodeBlockCode,
+	DataList,
+	DataListAction,
+	DataListCell,
+	DataListControl,
+	DataListDragButton,
+	DataListItem,
+	DataListItemCells,
+	DataListItemRow,
+	DescriptionList,
+	DescriptionListDescription,
+	DescriptionListGroup,
+	DescriptionListTerm,
+	Divider,
+	Drawer,
+	DrawerColorVariant,
+	DrawerContent,
+	DrawerContentBody,
+	DrawerPanelContent,
+	Flex,
+	Form,
+	FormFieldGroupExpandable,
+	FormFieldGroupHeader,
+	FormGroup,
+	FormSection,
+	Gallery,
+	InputGroup,
+	InputGroupItem,
+	NumberInput,
+	Page,
+	PageSection,
+	Popover,
+	Radio,
+	SelectGroup,
+	SelectOption,
+	Split,
+	SplitItem,
+	Stack,
+	StackItem,
+	Switch,
+	Content,
+	TextArea,
+	TextInput,
+	Title,
+	Wizard,
+	WizardFooterType,
+	WizardFooterWrapper,
+	WizardHeader,
+	WizardStep,
+	WizardStepProps,
+	ToggleGroup,
+	ToggleGroupItem
+} from '@patternfly/react-core';
+import {
+	Tile
+} from '@patternfly/react-core/deprecated';
 import {
   EditIcon,
   ExclamationCircleIcon,
@@ -175,7 +176,7 @@ export function AcmDataFormPage(props: AcmDataFormProps): JSX.Element {
                 defaultSize="600px"
                 maxSize={drawerMaxSize}
                 minSize="400px"
-                colorVariant={DrawerColorVariant.light200}
+                colorVariant={DrawerColorVariant.secondary}
               >
                 {editorTitle ? (
                   <SyncEditor
@@ -234,7 +235,7 @@ export function AcmDataFormPage(props: AcmDataFormProps): JSX.Element {
         >
           <DrawerContentBody>
             {mode === 'wizard' ? (
-              <PageSection isFilled type="wizard" style={{ height: '100%' }}>
+              <PageSection hasBodyWrapper={false} isFilled type="wizard" style={{ height: '100%' }}>
                 <AcmDataForm
                   {...props}
                   mode={mode}
@@ -247,7 +248,7 @@ export function AcmDataFormPage(props: AcmDataFormProps): JSX.Element {
                 />
               </PageSection>
             ) : (
-              <PageSection variant="light">
+              <PageSection hasBodyWrapper={false} >
                 <AcmDataForm
                   {...props}
                   mode={mode}
@@ -307,7 +308,7 @@ export function AcmDataFormPage(props: AcmDataFormProps): JSX.Element {
               {showFormErrors &&
                 mode === 'form' &&
                 (editorValidationStatus === ValidationStatus.failure || formHasErrors(t, formData)) && (
-                  <PageSection variant="light" style={{ paddingTop: 0 }}>
+                  <PageSection hasBodyWrapper={false}  style={{ paddingTop: 0 }}>
                     {renderErrors(true, formHasRequiredErrors(formData))}
                   </PageSection>
                 )}
@@ -525,7 +526,7 @@ export function AcmDataFormWizard(props: {
           <SplitItem isFilled>{section.title}</SplitItem>
           {hasError && section.type === 'Section' && (
             <span style={{ paddingLeft: '8px' }}>
-              <ExclamationCircleIcon color="var(--pf-v5-global--danger-color--100)" />
+              <ExclamationCircleIcon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--danger-color--100 */ />
             </span>
           )}
         </Split>
@@ -541,9 +542,9 @@ export function AcmDataFormWizard(props: {
           {section.alerts && <AlertGroup>{section.alerts}</AlertGroup>}
           <Title headingLevel="h2">{section.wizardTitle ?? section.title}</Title>
           {section.description && (
-            <TextContent>
-              <Text component="small">{section.description}</Text>
-            </TextContent>
+            <Content>
+              <Content component="small">{section.description}</Content>
+            </Content>
           )}
           <AcmDataFormInputs
             inputs={section.inputs}
@@ -736,7 +737,7 @@ export function AcmDataFormDetails(props: { formData: FormData; wizardSummary?: 
       {wizardSummary && formData.reviewTitle !== undefined && (
         <Fragment>
           <Title headingLevel="h2">{formData.reviewTitle}</Title>
-          {formData.reviewDescription && <Text component="p">{formData.reviewDescription}</Text>}
+          {formData.reviewDescription && <Content component="p">{formData.reviewDescription}</Content>}
         </Fragment>
       )}
       {/* <Divider /> */}
@@ -834,9 +835,7 @@ function AcmInputDescription(props: { input: Input }): JSX.Element {
               </SplitItem>
               {input.isSecret && (
                 <Stack>
-                  <Button variant="plain" style={{ marginTop: '-8px' }} onClick={() => setShowSecrets(!showSecrets)}>
-                    {showSecrets ? <EyeIcon /> : <EyeSlashIcon />}
-                  </Button>
+                  <Button icon={showSecrets ? <EyeIcon /> : <EyeSlashIcon />} variant="plain" style={{ marginTop: '-8px' }} onClick={() => setShowSecrets(!showSecrets)} />
                   <StackItem isFilled />
                 </Stack>
               )}
@@ -980,7 +979,7 @@ export function AcmDataFormInputs(props: {
                 fieldId={input.id}
                 label={input?.title ?? input.label}
                 isRequired={input.isRequired}
-                labelIcon={
+                labelHelp={
                   <LabelHelp id={input.id} labelHelp={input.labelHelp} labelHelpTitle={input.labelHelpTitle} />
                 }
               >
@@ -1509,7 +1508,7 @@ function SelectOptionsGallery(props: { input: InputBase<string>; options: Select
 function PasteInputButton(props: { setValue: (value: string) => void; setShowSecrets?: (value: boolean) => void }) {
   const { setValue, setShowSecrets } = props
   return (
-    <Button
+    <Button icon={<PasteIcon />}
       variant="control"
       onClick={() => {
         navigator.clipboard.readText().then((value) => {
@@ -1518,7 +1517,7 @@ function PasteInputButton(props: { setValue: (value: string) => void; setShowSec
         })
       }}
     >
-      <PasteIcon />
+      
     </Button>
   )
 }
@@ -1526,8 +1525,8 @@ function PasteInputButton(props: { setValue: (value: string) => void; setShowSec
 function ClearInputButton(props: { onClick: () => void }) {
   const { onClick } = props
   return (
-    <Button variant="control" onClick={onClick}>
-      <TimesCircleIcon />
+    <Button icon={<TimesCircleIcon />} variant="control" onClick={onClick}>
+      
     </Button>
   )
 }
@@ -1576,23 +1575,21 @@ function OrderedItemsInput(props: {
                   aria-labelledby="ex-item1 ex-action1"
                   id="ex-action1"
                   aria-label="Actions"
-                  isPlainButtonAction
+                  
                 >
                   <Split>
                     {input.onEdit && (
-                      <Button variant="link" aria-label="Action" onClick={() => input.onEdit?.(item)}>
-                        <EditIcon />
+                      <Button icon={<EditIcon />} variant="link" aria-label="Action" onClick={() => input.onEdit?.(item)}>
+                        
                       </Button>
                     )}
-                    <Button
+                    <Button icon={<TrashIcon />}
                       variant="plain"
                       aria-label="Action"
                       onClick={() =>
                         input.onChange(input.value.filter((item, index) => input.keyFn(item, index) !== key))
                       }
-                    >
-                      <TrashIcon />
-                    </Button>
+                     />
                   </Split>
                 </DataListAction>
               </DataListItemRow>

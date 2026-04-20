@@ -1,6 +1,6 @@
 /* Copyright Contributors to the Open Cluster Management project */
 
-import { ButtonVariant, PageSection, Stack, StackItem, Text, TextVariants } from '@patternfly/react-core'
+import { ButtonVariant, PageSection, Stack, StackItem, Content, ContentVariants } from '@patternfly/react-core'
 import { useCallback, useContext, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom-v5-compat'
 import { Pages, usePageVisitMetricHandler } from '../../../../hooks/console-metrics'
@@ -43,8 +43,8 @@ export default function ManagedClusters() {
 
   const OnBoardingModalLink = useCallback(() => {
     return (
-      <Text
-        component={TextVariants.a}
+      <Content
+        component={ContentVariants.a}
         isVisitedLink
         style={{
           cursor: 'pointer',
@@ -53,7 +53,7 @@ export default function ManagedClusters() {
         onClick={() => setOpenOnboardingModal(true)}
       >
         {t('Get started with Multicluster Hub')}
-      </Text>
+      </Content>
     )
   }, [t])
 
@@ -71,7 +71,7 @@ export default function ManagedClusters() {
 
   return (
     <AcmPageContent id="clusters">
-      <PageSection>
+      <PageSection hasBodyWrapper={false}>
         <OnboardingModal open={openOnboardingModal} close={() => onToggle(onBoardingModalID, setOpenOnboardingModal)} />
         <Stack hasGutter={true}>
           <StackItem>

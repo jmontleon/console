@@ -1,6 +1,15 @@
 /* Copyright Contributors to the Open Cluster Management project */
 
-import { ActionGroup, Button, ButtonVariant, Checkbox, ModalVariant, SelectOption } from '@patternfly/react-core'
+import {
+	ActionGroup,
+	Button,
+	ButtonVariant,
+	Checkbox,
+	SelectOption
+} from '@patternfly/react-core';
+import {
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { Table /* data-codemods */, Tbody, Td, Th, Thead, Tr } from '@patternfly/react-table'
 import {
   AgentK8sResource,

@@ -89,7 +89,7 @@ export function AcmSelect(props: AcmSelectProps) {
           event.preventDefault()
         }
       }}
-      labelIcon={
+      labelHelp={
         /* istanbul ignore next */
         props.labelHelp ? (
           <Popover id={`${props.id}-label-help-popover`} headerContent={labelHelpTitle} bodyContent={labelHelp}>

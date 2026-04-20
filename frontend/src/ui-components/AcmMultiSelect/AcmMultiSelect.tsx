@@ -81,7 +81,7 @@ export function AcmMultiSelect(props: AcmMultiSelectProps) {
       isRequired={isRequired}
       fieldId={props.id}
       hidden={props.hidden}
-      labelIcon={
+      labelHelp={
         /* istanbul ignore next */
         props.labelHelp ? (
           <Popover id={`${props.id}-label-help-popover`} headerContent={labelHelpTitle} bodyContent={labelHelp}>

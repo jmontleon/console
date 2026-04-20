@@ -12,21 +12,23 @@ import {
   AcmTextInput,
 } from '../ui-components'
 import {
-  ActionGroup,
-  Button,
-  ButtonVariant,
-  DescriptionList,
-  DescriptionListDescription,
-  DescriptionListGroup,
-  DescriptionListTerm,
-  ModalVariant,
-  Progress,
-  ProgressMeasureLocation,
-  Stack,
-  StackItem,
-  Checkbox,
-  AlertProps,
-} from '@patternfly/react-core'
+	ActionGroup,
+	Button,
+	ButtonVariant,
+	DescriptionList,
+	DescriptionListDescription,
+	DescriptionListGroup,
+	DescriptionListTerm,
+	Progress,
+	ProgressMeasureLocation,
+	Stack,
+	StackItem,
+	Checkbox,
+	AlertProps
+} from '@patternfly/react-core';
+import {
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { TableGridBreakpoint } from '@patternfly/react-table'
 import { Fragment, useEffect, useState } from 'react'
 import { useTranslation } from '../lib/acm-i18next'

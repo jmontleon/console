@@ -2,7 +2,6 @@
 
 import {
   EmptyState,
-  EmptyStateIcon,
   EmptyStateBody,
   Title,
   Spinner,
@@ -10,7 +9,6 @@ import {
   Bullseye,
   Page,
   EmptyStateActions,
-  EmptyStateHeader,
   EmptyStateFooter,
 } from '@patternfly/react-core'
 import { css } from '@emotion/css'
@@ -29,10 +27,9 @@ export function LoadingPage(props: {
   const { t } = useTranslation()
   return (
     <Page>
-      <PageSection isFilled>
+      <PageSection hasBodyWrapper={false} isFilled>
         <Bullseye>
-          <EmptyState>
-            <EmptyStateHeader icon={<EmptyStateIcon icon={Spinner} />} />
+          <EmptyState   icon={Spinner}  >
             <EmptyStateFooter>
               <div className={max}>
                 <Title size="lg" headingLevel="h4">

@@ -1,26 +1,25 @@
 /* Copyright Contributors to the Open Cluster Management project */
 
 import {
-  Button,
-  MenuFooter,
-  MenuToggle,
-  MenuToggleElement,
-  Select,
-  SelectProps,
-  SelectList,
-  TextInputGroup,
-  TextInputGroupMain,
-  TextInputGroupUtilities,
-  SelectOptionProps,
-  SelectOption,
-  Skeleton,
-  ChipGroup,
-  Chip,
-  Icon,
-  SelectGroup,
-  Badge,
-  KeyTypes,
-} from '@patternfly/react-core'
+	Label, LabelGroup, Button,
+	MenuFooter,
+	MenuToggle,
+	MenuToggleElement,
+	Select,
+	SelectProps,
+	SelectList,
+	TextInputGroup,
+	TextInputGroupMain,
+	TextInputGroupUtilities,
+	SelectOptionProps,
+	SelectOption,
+	Skeleton,
+	Icon,
+	SelectGroup,
+	Badge,
+	KeyTypes
+} from '@patternfly/react-core';
+
 import {
   Children,
   cloneElement,
@@ -639,7 +638,7 @@ export function AcmSelectBase(props: AcmSelectBaseProps) {
           {variant === SelectVariant.single ? renderSinglePlaceholder() : <span>{placeholder}</span>}
         </div>
         <TextInputGroupUtilities {...getClearBtnDisplayStyle()}>
-          <Button
+          <Button icon={<TimesIcon aria-hidden />}
             variant="plain"
             onClick={(e) => {
               onClearSelection()
@@ -647,9 +646,7 @@ export function AcmSelectBase(props: AcmSelectBaseProps) {
             }}
             aria-label={t('Clear input value')}
             style={{ paddingInlineStart: 0 }}
-          >
-            <TimesIcon aria-hidden />
-          </Button>
+           />
         </TextInputGroupUtilities>
       </TextInputGroup>
     )
@@ -674,25 +671,23 @@ export function AcmSelectBase(props: AcmSelectBaseProps) {
           aria-controls="select-multi-typeahead-listbox"
         >
           {variant === SelectVariant.typeaheadMulti && (
-            <ChipGroup aria-label={t('Current selections')}>
+            <LabelGroup aria-label={t('Current selections')}>
               {selectedItems.map((selection) => (
-                <Chip
+                <Label variant="outline"
                   key={selection}
-                  onClick={(ev) => {
+                  onClose={(ev) => {
                     ev.stopPropagation()
                     _onSelect(ev, selection)
                   }}
                 >
                   {getMultiTypeaheadChildren(selection)}
-                </Chip>
+                </Label>
               ))}
-            </ChipGroup>
+            </LabelGroup>
           )}
         </TextInputGroupMain>
         <TextInputGroupUtilities {...getClearBtnDisplayStyle()}>
-          <Button variant="plain" onClick={() => onClearSelection()} aria-label={t('Clear input value')}>
-            <TimesIcon aria-hidden />
-          </Button>
+          <Button icon={<TimesIcon aria-hidden />} variant="plain" onClick={() => onClearSelection()} aria-label={t('Clear input value')} />
         </TextInputGroupUtilities>
       </TextInputGroup>
     )

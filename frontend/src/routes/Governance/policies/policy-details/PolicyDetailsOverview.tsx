@@ -1,5 +1,5 @@
 /* Copyright Contributors to the Open Cluster Management project */
-import { Alert, ButtonVariant, Icon, LabelGroup, PageSection, Stack, Text, TextVariants } from '@patternfly/react-core'
+import { Alert, ButtonVariant, Icon, LabelGroup, PageSection, Stack, Content, ContentVariants } from '@patternfly/react-core'
 import { CheckCircleIcon, ExclamationCircleIcon, ExclamationTriangleIcon } from '@patternfly/react-icons'
 import { AcmButton, AcmDescriptionList, AcmDrawerContext, AcmTable } from '../../../../ui-components'
 import { ReactNode, useCallback, useContext, useMemo, useState } from 'react'
@@ -105,7 +105,7 @@ export default function PolicyDetailsOverview() {
             <ClusterPolicyViolationIcons risks={govData.clusterRisks} />
           ) : (
             <div>
-              <ExclamationTriangleIcon color="var(--pf-v5-global--warning-color--100)" /> {'No status'}
+              <ExclamationTriangleIcon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--warning-color--100 */ /> {'No status'}
             </div>
           ),
       },
@@ -311,7 +311,7 @@ export default function PolicyDetailsOverview() {
           const statusList = []
           for (const status of Object.keys(clusterList)) {
             let statusMsg = t(' No status: ')
-            let icon = <ExclamationTriangleIcon color="var(--pf-v5-global--warning-color--100)" />
+            let icon = <ExclamationTriangleIcon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--warning-color--100 */ />
             switch (status) {
               case 'noncompliant':
                 statusMsg = t(' Violations: ')
@@ -387,7 +387,7 @@ export default function PolicyDetailsOverview() {
           if (statusList.length === 0) {
             return (
               <div>
-                <ExclamationTriangleIcon color="var(--pf-v5-global--warning-color--100)" /> {t('No status')}
+                <ExclamationTriangleIcon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--warning-color--100 */ /> {t('No status')}
               </div>
             )
           }
@@ -399,21 +399,21 @@ export default function PolicyDetailsOverview() {
   )
 
   return (
-    <PageSection>
+    <PageSection hasBodyWrapper={false}>
       {modal !== undefined && modal}
       <Stack hasGutter>
         <div id="violation.details">
           <AcmDescriptionList title={t('Policy details')} leftItems={leftItems} rightItems={rightItems} />
         </div>
         <div>
-          <Text
-            component={TextVariants.h5}
+          <Content
+            component={ContentVariants.h5}
             style={{
               fontWeight: '700',
             }}
           >
             {t('Placement')}
-          </Text>
+          </Content>
           {placementMatches.length > 0 || placementRuleMatches.length > 0 ? (
             <AcmTable<TableData>
               key="cluster-placement-list"

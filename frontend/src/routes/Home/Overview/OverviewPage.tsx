@@ -15,7 +15,7 @@ import {
   PageSection,
   Popover,
   Skeleton,
-  TextVariants,
+  ContentVariants,
 } from '@patternfly/react-core'
 import { AngleDownIcon, AngleUpIcon, EllipsisVIcon, ExternalLinkAltIcon, HelpIcon } from '@patternfly/react-icons'
 import { useCallback, useEffect, useMemo, useState } from 'react'
@@ -363,7 +363,7 @@ export default function OverviewPage(props: Readonly<{ selectedClusterLabels: Re
 
   return (
     <AcmScrollable>
-      <PageSection>
+      <PageSection hasBodyWrapper={false}>
         {hasVirtualMachines && (
           <div style={{ marginBottom: '1rem' }}>
             <KubevirtProviderAlert variant="search" component="hint" />
@@ -383,7 +383,7 @@ export default function OverviewPage(props: Readonly<{ selectedClusterLabels: Re
           <SummaryClustersCard isPieChart title={t('Cluster version')} data={clusterVersionSummary} />
           <SummaryStatusCard key={'node-summary'} title={t('Nodes')} data={nodeSummary} />
           {summarySectionWidgetToggle['coreCount'].visible && (
-            <Card isRounded style={{ height: '200px' }}>
+            <Card  style={{ height: '200px' }}>
               <CardTitle style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 {t('Worker core count')}
                 <Dropdown
@@ -426,7 +426,7 @@ export default function OverviewPage(props: Readonly<{ selectedClusterLabels: Re
         </AcmDynamicGrid>
       </PageSection>
 
-      <PageSection style={{ paddingTop: 0 }}>
+      <PageSection hasBodyWrapper={false} style={{ paddingTop: 0 }}>
         <Card>
           <CardTitle>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -454,16 +454,14 @@ export default function OverviewPage(props: Readonly<{ selectedClusterLabels: Re
                     </div>
                   }
                 >
-                  <Button
+                  <Button icon={<HelpIcon />}
                     variant="plain"
                     style={{
                       padding: 0,
                       marginLeft: '8px',
                       verticalAlign: 'middle',
                     }}
-                  >
-                    <HelpIcon />
-                  </Button>
+                   />
                 </Popover>
               </div>
 
@@ -518,16 +516,14 @@ export default function OverviewPage(props: Readonly<{ selectedClusterLabels: Re
                           'Cluster update risks are only collected for OpenShift Container Platform clusters.'
                         )}
                       >
-                        <Button
+                        <Button icon={<HelpIcon />}
                           variant="plain"
                           style={{
                             padding: 0,
                             marginLeft: '8px',
                             verticalAlign: 'middle',
                           }}
-                        >
-                          <HelpIcon />
-                        </Button>
+                         />
                       </Popover>
                     }
                     summaryTotalHeader={{
@@ -648,12 +644,12 @@ export default function OverviewPage(props: Readonly<{ selectedClusterLabels: Re
                 )}
                 {!isObservabilityInstalled && (
                   <GalleryItem key={'alerts-card'} style={{ flex: 1, minWidth: '375px' }}>
-                    <Card isRounded isFullHeight>
+                    <Card  isFullHeight>
                       <CardTitle>{t('Enable Observability to see more metrics')}</CardTitle>
                       <CardBody isFilled={false}>
                         <AcmButton
                           variant={'link'}
-                          component={TextVariants.a}
+                          component={ContentVariants.a}
                           href={DOC_LINKS.ENABLE_OBSERVABILITY}
                           target="_blank"
                           style={{ padding: 0 }}

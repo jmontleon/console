@@ -56,7 +56,7 @@ export function AcmTextArea(props: AcmTextAreaProps) {
       isRequired={props.isRequired}
       fieldId={props.id}
       hidden={props.hidden}
-      labelIcon={
+      labelHelp={
         /* istanbul ignore next */
         props.labelHelp ? (
           <Popover headerContent={labelHelpTitle} bodyContent={labelHelp}>

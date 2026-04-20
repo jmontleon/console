@@ -7,8 +7,6 @@ import {
   ButtonVariant,
   EmptyState,
   EmptyStateBody,
-  EmptyStateHeader,
-  EmptyStateIcon,
   PageSection,
   Stack,
   StackItem,
@@ -51,7 +49,7 @@ import { transformBrowserUrlToSearchString, updateBrowserUrl } from './urlQuery'
 import { KubevirtProviderAlert } from '../../components/KubevirtProviderAlert'
 
 const actionGroup = css({
-  backgroundColor: 'var(--pf-v5-global--BackgroundColor--100)',
+  backgroundColor: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--BackgroundColor--100 */,
   paddingRight: 'var(--pf-v5-c-page__main-section--PaddingRight)',
   paddingLeft: 'var(--pf-v5-c-page__main-section--PaddingLeft)',
   paddingBottom: 'var(--pf-v5-c-page__header-sidebar-toggle__c-button--PaddingBottom)',
@@ -72,7 +70,7 @@ const fullWidthAlert = css({
 })
 const alertSection = css({
   paddingTop: 0,
-  paddingBottom: 'var(--pf-v5-global--spacer--md)',
+  paddingBottom: "var(--pf-t--global--spacer--md)",
   marginBottom: 0,
 })
 
@@ -90,12 +88,7 @@ function HandleErrors(
 
   if (schemaError?.message.includes(notEnabled) || completeError?.message.includes(notEnabled)) {
     return (
-      <EmptyState>
-        <EmptyStateHeader
-          titleText={<>{t('search.filter.info.title')}</>}
-          icon={<EmptyStateIcon icon={InfoCircleIcon} color={'var(--pf-v5-global--info-color--100)'} />}
-          headingLevel="h4"
-        />
+      <EmptyState  headingLevel="h4" icon={InfoCircleIcon}  titleText={<>{t('search.filter.info.title')}</>}>
         <EmptyStateBody>{schemaError?.message ?? completeError?.message}</EmptyStateBody>
       </EmptyState>
     )
@@ -107,12 +100,7 @@ function HandleErrors(
         schemaError?.message) ||
       completeError?.message
     return (
-      <EmptyState>
-        <EmptyStateHeader
-          titleText={<>{t('search.filter.errors.title')}</>}
-          icon={<EmptyStateIcon icon={ExclamationCircleIcon} color={'var(--pf-v5-global--danger-color--100)'} />}
-          headingLevel="h4"
-        />
+      <EmptyState  headingLevel="h4" icon={ExclamationCircleIcon}  titleText={<>{t('search.filter.errors.title')}</>}>
         <EmptyStateBody>
           <Stack>
             <StackItem>{t('Error occurred while contacting the search service.')}</StackItem>
@@ -277,7 +265,7 @@ function RenderSearchBar(props: Readonly<SearchbarProps>) {
   }, [currentSearch, savedSearchLimit, savedSearchQueries, t])
 
   return (
-    <PageSection>
+    <PageSection hasBodyWrapper={false}>
       <SaveAndEditSearchModal
         setSelectedSearch={setSelectedSearch}
         savedSearch={saveSearch}
@@ -509,7 +497,7 @@ export default function SearchPage() {
       }
     >
       <AcmScrollable>
-        <PageSection style={{ paddingTop: 0, paddingBottom: 0 }}>
+        <PageSection hasBodyWrapper={false} style={{ paddingTop: 0, paddingBottom: 0 }}>
           <SearchAlertGroup />
         </PageSection>
         <RenderSearchBar
@@ -524,7 +512,7 @@ export default function SearchPage() {
           refetchSearch={refetch}
         />
         {hasVirtualMachineKinds(presetSearchQuery) && (
-          <PageSection className={alertSection}>
+          <PageSection hasBodyWrapper={false} className={alertSection}>
             <div className={alertWrapper}>
               <KubevirtProviderAlert variant="search" component="hint" className={fullWidthAlert} />
             </div>

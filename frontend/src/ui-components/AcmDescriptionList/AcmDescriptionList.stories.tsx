@@ -36,9 +36,7 @@ const leftItems = [
   {
     key: 'Labels',
     keyAction: (
-      <Button variant={ButtonVariant.plain} aria-label="pencil">
-        <PencilAltIcon color="var(--pf-v5-global--primary-color--100)" />
-      </Button>
+      <Button icon={<PencilAltIcon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--primary-color--100 */ />} variant={ButtonVariant.plain} aria-label="pencil" />
     ),
     value: (
       <AcmLabels labels={['cloud=Amazon', 'clusterID=1b1asdfd8c-1a94-4fd3-a05c-f34easfe5f3', 'vendor=OpenShift']} />
