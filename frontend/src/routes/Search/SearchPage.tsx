@@ -49,11 +49,11 @@ import { transformBrowserUrlToSearchString, updateBrowserUrl } from './urlQuery'
 import { KubevirtProviderAlert } from '../../components/KubevirtProviderAlert'
 
 const actionGroup = css({
-  backgroundColor: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--BackgroundColor--100 */,
-  paddingRight: 'var(--pf-v5-c-page__main-section--PaddingRight)',
-  paddingLeft: 'var(--pf-v5-c-page__main-section--PaddingLeft)',
-  paddingBottom: 'var(--pf-v5-c-page__header-sidebar-toggle__c-button--PaddingBottom)',
-  paddingTop: 'var(--pf-v5-c-page__header-sidebar-toggle__c-button--PaddingTop)',
+  backgroundColor: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--BackgroundColor--100 */,
+  paddingRight: 'var(--pf-v6-c-page__main-section--PaddingRight)',
+  paddingLeft: 'var(--pf-v6-c-page__main-section--PaddingLeft)',
+  paddingBottom: 'var(--pf-v6-c-page__header-sidebar-toggle__c-button--PaddingBottom)',
+  paddingTop: 'var(--pf-v6-c-page__header-sidebar-toggle__c-button--PaddingTop)',
 })
 const dropdown = css({
   '& ul': {

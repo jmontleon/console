@@ -14,7 +14,7 @@ import { TrashIcon } from '@patternfly/react-icons'
 import { useTranslation } from '../../lib/acm-i18next'
 
 const container = css({
-  '& .pf-v5-c-card': {
+  '& .pf-v6-c-card': {
     height: '100vh',
   },
 })

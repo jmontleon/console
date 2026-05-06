@@ -9,7 +9,7 @@ export function ClusterSetAccessLevel() {
   return (
     <Panel
       style={{
-        backgroundColor: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--BackgroundColor--200 */, // #f5f5f5 - rgb(245, 245, 245)
+        backgroundColor: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--BackgroundColor--200 */, // #f5f5f5 - rgb(245, 245, 245)
       }}
     >
       <PanelMain>

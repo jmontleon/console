@@ -881,26 +881,6 @@ export function TableSelectionDropdown(props: Readonly<TableSelectionDropdownPro
     return selectedCount > 0 ? t('{{count}} selected', { count: selectedCount }) : ''
   }, [selectedCount, t])
 
-  const toggle = useMemo(() => {
-    return (
-      <MenuToggle
-        splitButtonItems={[
-            <MenuToggleCheckbox
-              id="select-all"
-              key="select-all"
-              aria-label={t('Select all')}
-              isChecked={selectedCount > 0}
-              onChange={onToggleCheckbox}
-            />,
-          ]}
-        aria-label={t('Select')}
-        onClick={() => setIsOpen(!isOpen)}
-      >
-        {toggleText}
-      </MenuToggle>
-    )
-  }, [t, selectedCount, onToggleCheckbox, toggleText, isOpen])
-
   const selectNoneDropdownItem = useMemo(() => {
     return (
       <DropdownItem
@@ -952,7 +932,24 @@ export function TableSelectionDropdown(props: Readonly<TableSelectionDropdownPro
   )
 
   return (
-    <Dropdown isOpen={isOpen} toggle={() => toggle}>
+    <Dropdown isOpen={isOpen} onOpenChange={setIsOpen} toggle={(toggleRef) => (
+      <MenuToggle
+        ref={toggleRef}
+        splitButtonItems={[
+            <MenuToggleCheckbox
+              id="select-all"
+              key="select-all"
+              aria-label={t('Select all')}
+              isChecked={selectedCount > 0}
+              onChange={onToggleCheckbox}
+            />,
+          ]}
+        aria-label={t('Select')}
+        onClick={() => setIsOpen(!isOpen)}
+      >
+        {toggleText}
+      </MenuToggle>
+    )}>
       <DropdownList>{dropdownItems}</DropdownList>
     </Dropdown>
   )

@@ -96,7 +96,7 @@ export default function DiscoveryConfigPage() {
             isInline
             title={t('Import your clusters automatically')}
             style={{ marginBottom: '1em' }}
-            className="pf-v5-u-mb-md"
+            className="pf-v6-u-mb-md"
             actionLinks={[
               [
                 <AlertActionLink

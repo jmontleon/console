@@ -115,7 +115,7 @@ export function StatusField(props: { cluster: Cluster }) {
             Component={(props) => <Button {...props} icon={<DownloadIcon />} iconPosition="right" isInline />}
             id="cluster-logs-button"
             agentClusterInstall={agentClusterInstall}
-            variant={ButtonVariant.link}
+            variant={ButtonVariant.link as any}
           />
         )
       } else if (props.cluster.isHypershift) {

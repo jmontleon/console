@@ -88,7 +88,7 @@ const tableClass = css({
   '& tbody.pf-m-expanded > tr': {
     borderBottom: 0,
     '&:last-of-type': {
-      borderBottom: 'var(--pf-v5-c-table--border-width--base) solid var(--pf-v5-c-table--BorderColor)',
+      borderBottom: 'var(--pf-v6-c-table--border-width--base) solid var(--pf-v6-c-table--BorderColor)',
     },
   },
 })
@@ -923,7 +923,7 @@ export function AcmTable<T>(props: AcmTableProps<T>) {
       )}
       {!items || !rows || !filtered || !paged || (process.env.NODE_ENV !== 'test' && isLoading) ? (
         <PageSection hasBodyWrapper={false}  padding={{ default: 'noPadding' }}>
-          <PageSection hasBodyWrapper={false} variant={props.extraToolbarControls ? 'light' : 'default'} padding={{ default: 'padding' }}>
+          <PageSection hasBodyWrapper={false} variant={props.extraToolbarControls ? 'secondary' : 'default'} padding={{ default: 'padding' }}>
             <Fragment>
               {Array(10).fill(
                 <>
@@ -936,7 +936,7 @@ export function AcmTable<T>(props: AcmTableProps<T>) {
         </PageSection>
       ) : items.length === 0 && !emptyResult ? (
         props.emptyState && (
-          <PageSection hasBodyWrapper={false} variant={props.extraToolbarControls ? 'light' : 'default'} padding={{ default: 'noPadding' }}>
+          <PageSection hasBodyWrapper={false} variant={props.extraToolbarControls ? 'secondary' : 'default'} padding={{ default: 'noPadding' }}>
             {props.emptyState}
           </PageSection>
         )

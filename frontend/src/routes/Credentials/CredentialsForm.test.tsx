@@ -105,8 +105,8 @@ describe('add credentials page', () => {
     await selectByText('Select region', providerConnection.stringData?.region!)
 
     // open yaml and use yaml to change aws_access_key_id
-    await waitFor(() => screen.getByRole('checkbox', { name: /yaml/i }))
-    userEvent.click(screen.getByRole('checkbox', { name: /yaml/i }))
+    await waitFor(() => screen.getByRole('switch', { name: /yaml/i }))
+    userEvent.click(screen.getByRole('switch', { name: /yaml/i }))
     const input = screen.getByRole('textbox', {
       name: /monaco/i,
     }) as HTMLTextAreaElement
@@ -125,7 +125,7 @@ describe('add credentials page', () => {
     changeYaml('aws_access_key_id=', 'a')
     changeYaml('aws_secret_access_key=', 'e')
     await new Promise((resolve) => setTimeout(resolve, 500)) // wait for debounce
-    userEvent.click(screen.getByRole('checkbox', { name: /yaml/i }))
+    userEvent.click(screen.getByRole('switch', { name: /yaml/i }))
     await new Promise((resolve) => setTimeout(resolve, 500)) // wait for debounce
 
     await clickByText('Next')

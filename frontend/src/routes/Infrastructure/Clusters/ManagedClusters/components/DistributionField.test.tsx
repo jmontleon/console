@@ -754,7 +754,7 @@ describe('DistributionField', () => {
 
   it('should disable the upgrade button when the user lacks permissions', async () => {
     const { queryByText } = await renderDistributionInfoField(mockDistributionInfo, false, true)
-    expect(queryByText('Upgrade available')).toHaveAttribute('aria-disabled', 'true')
+    expect(queryByText('Upgrade available')?.closest('button')).toHaveAttribute('aria-disabled', 'true')
   })
 
   it('should show upgrade button when not upgrading and has available upgrades, and should show modal when click', async () => {

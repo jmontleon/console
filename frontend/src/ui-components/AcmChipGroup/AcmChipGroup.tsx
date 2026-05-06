@@ -1,14 +1,14 @@
 /* Copyright Contributors to the Open Cluster Management project */
 
 import {
-	Label, LabelGroup, ChipProps,
-	ChipGroupProps
+	Label, LabelGroup, LabelProps,
+	LabelGroupProps
 } from '@patternfly/react-core';
 
 import { useTranslation } from '../../lib/acm-i18next'
 
 export function AcmChipGroup(
-  props: Omit<ChipGroupProps, 'ref'> &
+  props: Omit<LabelGroupProps, 'ref'> &
     ({ categoryName: string; 'aria-label'?: never } | { categoryName?: never; 'aria-label': string })
 ) {
   const {
@@ -33,11 +33,12 @@ export function AcmChipGroup(
   )
 }
 
-export function AcmChip(props: Omit<ChipProps, 'ref'>) {
-  const { children, ...otherProps } = props
+export function AcmChip(props: Omit<LabelProps, 'ref'> & { isReadOnly?: boolean }) {
+  const { children, color, isReadOnly, onClose, onClick, ...otherProps } = props
   const { t } = useTranslation()
+  const handleClose = isReadOnly ? undefined : (onClose || onClick)
   return (
-    <Label variant="outline" closeBtnAriaLabel={t('Close')} {...otherProps}>
+    <Label variant="outline" closeBtnAriaLabel={isReadOnly ? undefined : t('Close')} color={color as LabelProps['color']} onClose={handleClose} {...otherProps}>
       {children}
     </Label>
   )

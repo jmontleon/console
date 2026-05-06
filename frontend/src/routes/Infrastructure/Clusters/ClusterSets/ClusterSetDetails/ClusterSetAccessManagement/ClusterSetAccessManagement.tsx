@@ -333,9 +333,9 @@ function AddUsersModal(props: {
               <div>{t('access.add.message')}</div>
               &nbsp;
               <div>
-                <div className="pf-v5-c-form__group-label">
-                  <span className="pf-v5-c-form__label pf-v5-c-form__label-text">{t('access.add.userGroup')}</span>
-                  <span className="pf-v5-c-form__label-required">*</span>
+                <div className="pf-v6-c-form__group-label">
+                  <span className="pf-v6-c-form__label pf-v6-c-form__label-text">{t('access.add.userGroup')}</span>
+                  <span className="pf-v6-c-form__label-required">*</span>
                 </div>
                 <Split hasGutter>
                   <SplitItem>
@@ -474,7 +474,7 @@ function GroupUsersPopover(props: { group?: Group; useIcon?: boolean }) {
         >
           {props.useIcon ? (
             <OutlinedQuestionCircleIcon
-              style={{ width: '14px', fill: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--link--Color */, paddingTop: '2px' }}
+              style={{ width: '14px', fill: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--link--Color */, paddingTop: '2px' }}
             />
           ) : (
             t('access.usersInGroup.view')

@@ -23,7 +23,7 @@ const emptyState = css({
   height: '100%',
   width: '100%',
   maxWidth: 'unset',
-  '& .pf-v5-c-empty-state__content': {
+  '& .pf-v6-c-empty-state__content': {
     width: '100%',
     maxWidth: 'unset',
   },

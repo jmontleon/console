@@ -197,7 +197,7 @@ export function EditorHeaderBar(props: Readonly<{ cluster: string; namespace: st
       style={{
         display: 'flex',
         fontSize: '14px',
-        backgroundColor: 'var(--pf-v5-c-page__main-section--m-light--BackgroundColor)',
+        backgroundColor: 'var(--pf-v6-c-page__main-section--m-light--BackgroundColor)',
       }}
     >
       {/* No translation - this is a kube resource field */}
@@ -438,8 +438,8 @@ export default function YAMLPage() {
   }, [resource])
 
   function getEditorHeight() {
-    const pageContentHeight = document.getElementsByClassName('pf-v5-c-page__main')[0]?.clientHeight
-    const pageSectionHeader = document.getElementsByClassName('pf-v5-c-page__main-group')[0]?.clientHeight ?? 0
+    const pageContentHeight = document.getElementsByClassName('pf-v6-c-page__main')[0]?.clientHeight
+    const pageSectionHeader = document.getElementsByClassName('pf-v6-c-page__main-group')[0]?.clientHeight ?? 0
     const headerSectionHeight = document.getElementById('yaml-editor-header-wrapper')?.clientHeight ?? 0
     const actionsSectionHeight = document.getElementById('yaml-editor-action-wrapper')?.clientHeight ?? 0
     let editorHeight = pageContentHeight - pageSectionHeader - actionsSectionHeight - headerSectionHeight - 48 // 48px content padding

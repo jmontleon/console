@@ -54,7 +54,7 @@ const select = css({
   },
 })
 const table = css({
-  '& .pf-v5-c-toolbar': {
+  '& .pf-v6-c-toolbar': {
     display: 'none',
   },
 })

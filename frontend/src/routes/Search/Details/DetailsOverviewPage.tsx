@@ -65,7 +65,7 @@ export function LablesGroup(props: { labels: Record<string, string> }) {
     return (
       <LabelGroup
         style={{
-          color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--Color--200 */,
+          color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--Color--200 */,
           fontSize: '14px',
         }}
       >
@@ -449,8 +449,8 @@ export default function DetailsOverviewPage() {
                 </Flex>
                 <DescriptionListDescription
                   style={{
-                    border: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--BorderColor--300 */,
-                    borderRadius: 'var(--pf-v5-c-label-group--m-category--BorderRadius)',
+                    border: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--BorderColor--300 */,
+                    borderRadius: 'var(--pf-v6-c-label-group--m-category--BorderRadius)',
                     padding: '0.25rem',
                   }}
                 >

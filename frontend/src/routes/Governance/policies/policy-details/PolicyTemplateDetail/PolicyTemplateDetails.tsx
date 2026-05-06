@@ -243,7 +243,7 @@ export function PolicyTemplateDetails() {
           case 'inapplicable':
             violationCell = (
               <div>
-                <ExclamationTriangleIcon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--warning-color--100 */ /> {t('Inapplicable')}
+                <ExclamationTriangleIcon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--warning-color--100 */ /> {t('Inapplicable')}
               </div>
             )
             break

@@ -3,7 +3,8 @@ import { render, fireEvent, waitFor } from '@testing-library/react'
 import { ClustersDualListSelector } from './ClustersDualListSelector'
 import { ClusterSet } from '../RoleAssignments/hook/RoleAssignmentDataHook'
 
-jest.mock('@patternfly/react-core', () => ({
+jest.mock('@patternfly/react-core/deprecated', () => ({
+  ...jest.requireActual('@patternfly/react-core/deprecated'),
   DualListSelector: ({ availableOptions, chosenOptions, onListChange, onOptionCheck, ...props }: any) => {
     const handleCheckboxChange = (e: any, isChecked: boolean, optionId: string) => {
       onOptionCheck?.(e, isChecked, optionId)

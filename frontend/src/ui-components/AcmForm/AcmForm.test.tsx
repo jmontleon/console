@@ -54,22 +54,22 @@ describe('AcmForm', () => {
     const { getByText, getByTestId } = render(<Component />)
 
     expect(getByTestId('input')).toHaveAttribute('aria-invalid', 'false')
-    expect(getByText('Submit')).not.toHaveAttribute('disabled')
+    expect(getByText('Submit').closest('button')).not.toBeDisabled()
 
     expect(mockClickCallback).not.toHaveBeenCalled()
-    getByText('Submit').click()
+    getByText('Submit').closest('button')!.click()
     expect(mockClickCallback).not.toHaveBeenCalled()
 
-    await waitFor(() => expect(getByText('Submit')).toHaveAttribute('disabled'))
+    await waitFor(() => expect(getByText('Submit').closest('button')).toBeDisabled())
     expect(getByTestId('input')).toHaveAttribute('aria-invalid', 'true')
 
     userEvent.type(getByTestId('input'), 'Hello')
 
     expect(getByTestId('input')).toHaveAttribute('aria-invalid', 'false')
-    expect(getByText('Submit')).not.toHaveAttribute('disabled')
+    expect(getByText('Submit').closest('button')).not.toBeDisabled()
 
     expect(mockClickCallback).not.toHaveBeenCalled()
-    getByText('Submit').click()
+    getByText('Submit').closest('button')!.click()
     expect(mockClickCallback).toHaveBeenCalled()
   })
 })

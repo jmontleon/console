@@ -106,7 +106,7 @@ const Portals = Object.freeze({
 })
 
 const wizardBody = css({
-  '& .pf-v5-c-wizard__outer-wrap .pf-v5-c-wizard__main .pf-v5-c-wizard__main-body': {
+  '& .pf-v6-c-wizard__outer-wrap .pf-v6-c-wizard__main .pf-v6-c-wizard__main-body': {
     height: '100%',
   },
 })

@@ -1607,7 +1607,7 @@ describe('ClusterDetails with not found', () => {
       </RecoilRoot>
     )
     await waitForText('Not found')
-    await clickByRole('button', { name: /back to clusters/i })
+    await clickByRole('link', { name: /back to clusters/i })
     expect(window.location.pathname).toEqual('/')
     await waitForNock(metricNock)
   })

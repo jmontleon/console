@@ -25,7 +25,7 @@ import { useSharedAtoms, useRecoilValue, useSharedSelectors } from '../../../../
 import { useClusterDistributionColumn, useClusterProviderColumn } from '../../../../../components/Clusters'
 
 const table = css({
-  '& .pf-v5-c-toolbar': {
+  '& .pf-v6-c-toolbar': {
     display: 'none',
   },
 })

@@ -19,8 +19,8 @@ describe('AcmSecondaryNav', () => {
     const { getByText } = render(<SecondaryNav />)
 
     expect(getByText('Tab1')).toBeInTheDocument()
-    expect(getByText('Tab1')).toBeInstanceOf(HTMLAnchorElement)
-    expect(getByText('Tab1').getAttribute('href')).toEqual('/multicloud/test')
+    expect(getByText('Tab1').closest('a')).toBeInstanceOf(HTMLAnchorElement)
+    expect(getByText('Tab1').closest('a')!.getAttribute('href')).toEqual('/multicloud/test')
   })
   test('has zero accessibility defects', async () => {
     const { container } = render(<SecondaryNav />)

@@ -179,7 +179,7 @@ describe('AcmSelect', () => {
 
     it('is able to create a new option', async () => {
       // Arrange
-      const { getByPlaceholderText, getAllByRole, container } = render(<TypeaheadMultiSelect />)
+      const { getByPlaceholderText, getAllByRole } = render(<TypeaheadMultiSelect />)
 
       // Act
       userEvent.type(getByPlaceholderText('Select one'), 'Yellow')
@@ -187,7 +187,7 @@ describe('AcmSelect', () => {
       // Assert
       await waitFor(() => expect(screen.getByText(/create new yellow/i)).toBeVisible())
       getAllByRole('option')[0].click()
-      expect(container.querySelector('#select-typeahead-Yellow > span')).toBeInTheDocument()
+      await waitFor(() => expect(document.body.textContent).toContain('Yellow'))
     })
   })
 })

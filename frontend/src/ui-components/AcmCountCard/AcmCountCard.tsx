@@ -227,7 +227,7 @@ export const AcmCountCard = (props: AcmCountCardProps) => {
       {!props.error ? (
         <CardBody className={classes.body}>
           {props.count !== 0 ? (
-            <div style={{ color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--link--Color */, fontSize: "var(--pf-t--global--font--size--3xl)" }}>
+            <div style={{ color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--link--Color */, fontSize: "var(--pf-t--global--font--size--3xl)" }}>
               {count}
             </div>
           ) : (

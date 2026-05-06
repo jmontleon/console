@@ -1,7 +1,7 @@
 /* Copyright Contributors to the Open Cluster Management project */
-import { t_temp_dev_tbd as globalBackground200 /* CODEMODS: you should update this color token, original v5 token was global_BackgroundColor_200 */ } from "@patternfly/react-tokens/dist/js/t_temp_dev_tbd"
-import { t_temp_dev_tbd as darkEditorBackground /* CODEMODS: you should update this color token, original v5 token was global_BackgroundColor_dark_100 */ } from "@patternfly/react-tokens/dist/js/t_temp_dev_tbd"
-import { t_temp_dev_tbd as globalColorLight100 /* CODEMODS: you should update this color token, original v5 token was global_Color_light_100 */ } from "@patternfly/react-tokens/dist/js/t_temp_dev_tbd"
+import { global_BackgroundColor_200 as globalBackground200 } from "@patternfly/react-tokens/dist/js/global_BackgroundColor_200"
+import { global_BackgroundColor_dark_100 as darkEditorBackground } from "@patternfly/react-tokens/dist/js/global_BackgroundColor_dark_100"
+import { global_Color_light_100 as globalColorLight100 } from "@patternfly/react-tokens/dist/js/global_Color_light_100"
 export const THEME_LOCAL_STORAGE_KEY = 'bridge/theme'
 const THEME_SYSTEM_DEFAULT = 'systemDefault'
 export const darkThemeMq = window.matchMedia('(prefers-color-scheme: dark)')
@@ -15,7 +15,7 @@ export const getTheme = () => {
     return 'console-dark'
   }
   // else only give them what user wants
-  return !document.documentElement.classList.contains('pf-v5-theme-dark') ? 'console-light' : 'console-dark'
+  return !document.documentElement.classList.contains('pf-v6-theme-dark') ? 'console-light' : 'console-dark'
 }
 /**
  * Define the themes `console-light` and `console-dark` for an instance of Monaco editor.

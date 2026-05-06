@@ -3,10 +3,10 @@
 import { css } from '@emotion/css'
 import {
 	Skeleton,
-	TileProps
 } from '@patternfly/react-core';
 import {
-	Tile
+	Tile,
+	TileProps
 } from '@patternfly/react-core/deprecated';
 
 type AcmTileProps = TileProps & {
@@ -33,7 +33,7 @@ const relatedResourceContainer = css({
 })
 const relatedResourceCount = css({
   fontSize: '28px',
-  color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--palette--blue-400 */,
+  color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--palette--blue-400 */,
   marginRight: '.5rem',
 })
 const relatedResourceKind = css({

@@ -5,10 +5,10 @@ import { TooltipWrapper } from '../utils'
 import { LinkProps } from 'react-router-dom-v5-compat'
 
 export function AcmButton(
-  props: ButtonProps & {
+  props: Omit<ButtonProps, 'state'> & {
     tooltip?: string | React.ReactNode
     to?: LinkProps['to']
-    state?: LinkProps['state']
+    state?: LinkProps['state'] | ButtonProps['state']
   }
 ) {
   const { isDisabled, tooltip, children, ...otherProps } = props

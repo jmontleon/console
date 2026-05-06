@@ -231,7 +231,7 @@ describe('Policy wizard', () => {
     userEvent.type(nsInput as Element, 'my-namespace')
 
     // Open the YAML editor.
-    const yamlCheckBox = screen.getByRole('checkbox', { name: /yaml/i }) as HTMLInputElement
+    const yamlCheckBox = screen.getByRole('switch', { name: /yaml/i }) as HTMLInputElement
     if (!yamlCheckBox.checked) {
       userEvent.click(yamlCheckBox)
     }
@@ -270,7 +270,7 @@ describe('Policy wizard', () => {
     userEvent.type(nsInput as Element, 'my-namespace')
 
     // Open the YAML editor.
-    const yamlCheckBox = screen.getByRole('checkbox', { name: /yaml/i }) as HTMLInputElement
+    const yamlCheckBox = screen.getByRole('switch', { name: /yaml/i }) as HTMLInputElement
     if (!yamlCheckBox.checked) {
       userEvent.click(yamlCheckBox)
     }

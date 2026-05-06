@@ -7,7 +7,6 @@ import {
   Divider,
   EmptyState,
   EmptyStateBody,
-  EmptyStateIcon,
   Skeleton,
   Content,
   ContentVariants,
@@ -113,10 +112,8 @@ export default function SavedSearchesCard(
               <>{isSearchDisabled ? searchDisabledTitle : t('Error occurred while getting the result count.')}</>
             } style={{ paddingTop: 0, marginTop: 'auto' }}>
           {!isSearchDisabled && (
-            <EmptyStateIcon
-              style={{ fontSize: '36px', marginBottom: '1rem' }}
-              icon={ExclamationCircleIcon}
-              color={"var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--danger-color--100 */}
+            <ExclamationCircleIcon
+              style={{ fontSize: '36px', marginBottom: '1rem', color: 'var(--pf-t--global--icon--color--status--danger--default)' }}
             />
           )}
           <EmptyStateBody>{isSearchDisabled ? searchDisabledMessage : error.message}</EmptyStateBody>

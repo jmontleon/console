@@ -32,7 +32,7 @@ describe('AcmLaunchLink', () => {
     )
     expect(queryByTestId('addon-launch-links')).toBeNull()
     expect(queryByTestId('grafana')).toBeInTheDocument()
-    expect(queryByTestId('grafana')).toHaveAttribute('aria-disabled', 'false')
+    expect(queryByTestId('grafana')).not.toHaveAttribute('aria-disabled', 'true')
     expect(await axe(container)).toHaveNoViolations()
   })
   test('renders a disabled link when onClick is provided', async () => {
@@ -61,7 +61,7 @@ describe('AcmLaunchLink', () => {
     )
     expect(queryByTestId('addon-launch-links')).toBeNull()
     expect(queryByTestId('grafana')).toBeInTheDocument()
-    expect(queryByTestId('grafana')).toHaveAttribute('aria-disabled', 'false')
+    expect(queryByTestId('grafana')).not.toHaveAttribute('aria-disabled', 'true')
     expect(await axe(container)).toHaveNoViolations()
   })
   test('renders a disabled link the link is nested in a label', async () => {
@@ -90,7 +90,7 @@ describe('AcmLaunchLink', () => {
     )
     expect(queryByTestId('addon-launch-links')).toBeNull()
     expect(queryByTestId('grafana')).toBeInTheDocument()
-    expect(queryByTestId('grafana')).toHaveAttribute('aria-disabled', 'false')
+    expect(queryByTestId('grafana')).not.toHaveAttribute('aria-disabled', 'true')
     expect(await axe(container)).toHaveNoViolations()
   })
   test('renders a link without icon', async () => {
@@ -111,7 +111,7 @@ describe('AcmLaunchLink', () => {
     )
     expect(queryByTestId('addon-launch-links')).toBeNull()
     expect(queryByTestId('grafana')).toBeInTheDocument()
-    expect(queryByTestId('grafana')).toHaveAttribute('aria-disabled', 'false')
+    expect(queryByTestId('grafana')).not.toHaveAttribute('aria-disabled', 'true')
     expect(await axe(container)).toHaveNoViolations()
   })
   test('renders a link with user pass-in icon', async () => {
@@ -133,7 +133,7 @@ describe('AcmLaunchLink', () => {
     )
     expect(queryByTestId('addon-launch-links')).toBeNull()
     expect(queryByTestId('grafana')).toBeInTheDocument()
-    expect(queryByTestId('grafana')).toHaveAttribute('aria-disabled', 'false')
+    expect(queryByTestId('grafana')).not.toHaveAttribute('aria-disabled', 'true')
     expect(await axe(container)).toHaveNoViolations()
   })
   test('renders a dropdown when multiple links are provided', async () => {
@@ -165,7 +165,7 @@ describe('AcmLaunchLink', () => {
     )
     expect(queryByTestId('addon-launch-links')).toBeNull()
     expect(queryByTestId('grafana')).toBeInTheDocument()
-    expect(queryByTestId('grafana')).toHaveAttribute('aria-disabled', 'false')
+    expect(queryByTestId('grafana')).not.toHaveAttribute('aria-disabled', 'true')
     expect(await axe(container)).toHaveNoViolations()
   })
   test('renders null when no links are provided', () => {

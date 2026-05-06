@@ -96,10 +96,10 @@ const placeholderClass = css({
 })
 
 const menuToggleClass = css`
-  span.pf-v5-c-menu-toggle__text {
+  span.pf-v6-c-menu-toggle__text {
     width: 100%;
   }
-  span.pf-v5-c-menu-toggle__controls {
+  span.pf-v6-c-menu-toggle__controls {
     padding-inline-start: 0;
   }
 `

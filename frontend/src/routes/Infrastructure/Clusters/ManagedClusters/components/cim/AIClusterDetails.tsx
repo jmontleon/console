@@ -182,7 +182,7 @@ const AIClusterDetails: React.FC = () => {
                   <LogsDownloadButton
                     id="cluster-logs-button"
                     agentClusterInstall={agentClusterInstall}
-                    variant={ButtonVariant.link}
+                    variant={ButtonVariant.link as any}
                   />
                 </StackItem>
                 {shouldShowClusterInstallationError(agentClusterInstall) && (

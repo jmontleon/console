@@ -30,7 +30,7 @@ export function AcmHelperText({ controlId, helperText, validated, error, prompt 
           <SplitItem>
             <AcmButton
               variant="link"
-              style={{ ['--pf-v5-c-button--PaddingRight' as any]: '0px' }}
+              style={{ ['--pf-v6-c-button--PaddingRight' as any]: '0px' }}
               onClick={prompt.callback}
               isDisabled={prompt.isDisabled}
               icon={

@@ -105,7 +105,7 @@ export default function PolicyDetailsOverview() {
             <ClusterPolicyViolationIcons risks={govData.clusterRisks} />
           ) : (
             <div>
-              <ExclamationTriangleIcon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--warning-color--100 */ /> {'No status'}
+              <ExclamationTriangleIcon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--warning-color--100 */ /> {'No status'}
             </div>
           ),
       },
@@ -311,7 +311,7 @@ export default function PolicyDetailsOverview() {
           const statusList = []
           for (const status of Object.keys(clusterList)) {
             let statusMsg = t(' No status: ')
-            let icon = <ExclamationTriangleIcon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--warning-color--100 */ />
+            let icon = <ExclamationTriangleIcon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--warning-color--100 */ />
             switch (status) {
               case 'noncompliant':
                 statusMsg = t(' Violations: ')
@@ -387,7 +387,7 @@ export default function PolicyDetailsOverview() {
           if (statusList.length === 0) {
             return (
               <div>
-                <ExclamationTriangleIcon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--warning-color--100 */ /> {t('No status')}
+                <ExclamationTriangleIcon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--warning-color--100 */ /> {t('No status')}
               </div>
             )
           }

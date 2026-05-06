@@ -808,7 +808,7 @@ describe('NodePoolsTable', () => {
   it('should render NodePoolsTable', async () => {
     await waitForText(nodePools[0].metadata.name)
     expect(screen.getByTestId('addNodepool')).toBeTruthy()
-    await waitFor(() => expect(screen.getByTestId('addNodepool')).toHaveAttribute('aria-disabled', 'false'), {
+    await waitFor(() => expect(screen.getByTestId('addNodepool')).not.toHaveAttribute('aria-disabled', 'true'), {
       timeout: 5000,
     })
     userEvent.click(screen.getByTestId('addNodepool'))

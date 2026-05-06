@@ -33,7 +33,7 @@ export function TemplateDetailTitle({
           style={{
             padding: '1px 4px',
             backgroundColor: '#009596',
-            color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--BackgroundColor--light-100 */,
+            color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--BackgroundColor--light-100 */,
             borderRadius: '20px',
             fontSize: '0.75rem',
             marginRight: '10px',
@@ -58,7 +58,7 @@ export function TemplateDetailTitle({
               fontSize: '0.75rem',
               padding: '0 6px',
               paddingTop: 2,
-              color: 'var(--pf-v5-c-label__content--Color)',
+              color: 'var(--pf-v6-c-label__content--Color)',
             }}
           >
             {auditViolations}{' '}

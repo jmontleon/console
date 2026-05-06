@@ -40,7 +40,7 @@ const LegendLabel = ({
     <foreignObject x={props.x} y={(props.y ?? 0) - 10} width={maxWidth ?? 150} height={20}>
       <div
         style={{
-          color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--Color--100 */,
+          color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--Color--100 */,
         }}
       >
         {link ? (
@@ -115,10 +115,10 @@ export function SummaryClustersCard(props: {
             style={[
               {
                 fontSize: '24px',
-                fill: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--Color--100 */, // title color
+                fill: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--Color--100 */, // title color
               },
               {
-                fill: 'var(--pf-v5-chart-donut--label--subtitle--Fill)', // subtitle color
+                fill: 'var(--pf-v6-chart-donut--label--subtitle--Fill)', // subtitle color
               },
             ]}
           />
@@ -158,7 +158,7 @@ export function SummaryClustersCard(props: {
       style={{
         height: '200px',
         overflow: 'hidden',
-        ['--pf-v5-c-card__title--not--last-child--PaddingBottom' as any]: 0,
+        ['--pf-v6-c-card__title--not--last-child--PaddingBottom' as any]: 0,
       }}
     >
       <CardTitle>{title}</CardTitle>
@@ -166,17 +166,18 @@ export function SummaryClustersCard(props: {
         <div style={{ width: '150px', minWidth: '100px', marginRight: '16px', flexShrink: 1 }}>{chart}</div>
         <div style={{ display: 'flex', gap: `${GUTTER}px`, flexShrink: 1, overflow: 'hidden' }}>
           {legendColumns.map((columnData) => (
-            <ChartLegend
-              key={`legend-col-${columnData[0]?.name}`}
-              labelComponent={<LegendLabel maxWidth={MAX_LABEL_WIDTH} />}
-              data={columnData}
-              rowGutter={ROW_GUTTER}
-              symbolSpacer={SYMBOL_SPACER}
-              height={columnHeight}
-              width={columnWidth}
-              orientation={'vertical'}
-              style={{ labels: { fontSize: FONT_SIZE, fontFamily: FONT_FAMILY } }}
-            />
+            <div style={{ height: columnHeight, overflow: 'hidden' }}>
+              <ChartLegend
+                key={`legend-col-${columnData[0]?.name}`}
+                labelComponent={<LegendLabel maxWidth={MAX_LABEL_WIDTH} />}
+                data={columnData}
+                rowGutter={ROW_GUTTER}
+                symbolSpacer={SYMBOL_SPACER}
+                width={columnWidth}
+                orientation={'vertical' as const}
+                style={{ labels: { fontSize: FONT_SIZE, fontFamily: FONT_FAMILY } }}
+              />
+            </div>
           ))}
         </div>
       </div>

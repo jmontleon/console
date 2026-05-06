@@ -195,7 +195,7 @@ export function AutomationDetailsSidebar(props: {
                 <ClusterPolicyViolationIcons risks={govData.clusterRisks} />
               ) : (
                 <div>
-                  <ExclamationTriangleIcon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--warning-color--100 */ /> {'No status'}
+                  <ExclamationTriangleIcon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--warning-color--100 */ /> {'No status'}
                 </div>
               )}
             </DescriptionListDescription>

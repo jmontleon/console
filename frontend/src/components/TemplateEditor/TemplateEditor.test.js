@@ -138,8 +138,8 @@ describe('TemplateEditor component', () => {
 
     // open editor
     let yamlBtn = await waitFor(() =>
-      screen.getByRole('checkbox', {
-        name: /edit\.yaml\.off/i,
+      screen.getByRole('switch', {
+        name: /edit.yaml.on/i,
       })
     )
     yamlBtn.click()

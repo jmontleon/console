@@ -30,13 +30,13 @@ const exampleRow = css({
   alignItems: 'center',
   '& p': {
     paddingLeft: '1rem',
-    fontSize: 'var(	--pf-v5-global--FontSize--sm)',
+    fontSize: 'var(	--pf-v6-global--FontSize--sm)',
   },
   '& > span': {
     margin: '0.4rem 0 !important',
     fontSize: "var(--pf-t--global--font--size--xs)",
-    backgroundColor: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--palette--blue-50 */,
-    color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--info-color--200 */,
+    backgroundColor: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--palette--blue-50 */,
+    color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--info-color--200 */,
   },
 })
 

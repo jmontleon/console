@@ -451,7 +451,7 @@ export function PolicySetList(props: { policySets: PolicySet[] }) {
       policySetLinks = policySetLinks.slice(0, 2)
     }
     policySetLinks.push(
-      <Label variant="outline" key={'overflow-btn'} isOverflowChip component={'button'} onClose={() => setShowAll(!showAll)}>
+      <Label variant="overflow" key={'overflow-btn'} onClick={() => setShowAll(!showAll)}>
         {!showAll ? t('more') : t('Show less')}
       </Label>
     )

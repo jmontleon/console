@@ -241,7 +241,7 @@ export default function RelatedResults(
                       style={{
                         marginLeft: '10px',
                         fontSize: "var(--pf-t--global--font--size--sm)",
-                        color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--Color--200 */,
+                        color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--Color--200 */,
                       }}
                     >
                       {`(${count!.count})`}

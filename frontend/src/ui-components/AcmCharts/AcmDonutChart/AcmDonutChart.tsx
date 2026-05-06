@@ -35,10 +35,10 @@ const getStyles = (props: StyleProps) => ({
     maxHeight: '259px',
     minWidth: props.viewWidth > 376 ? '376px' : undefined,
     maxWidth: props.viewWidth < 376 ? '376px' : undefined,
-    '& .pf-v5-c-chart > svg g path:last-of-type': {
+    '& .pf-v6-c-chart > svg g path:last-of-type': {
       fill: props.danger ? '#E62325 !important' : undefined,
     },
-    '--pf-v5-c-card__title--not--last-child--PaddingBottom': 0,
+    '--pf-v6-c-card__title--not--last-child--PaddingBottom': 0,
   }),
   chartContainer: css({
     maxWidth: '376px',
@@ -64,10 +64,10 @@ const LegendLabel = ({ ...props }: { datum?: Data }) => {
   const link = props.datum?.link
   return link ? (
     <Link to={link}>
-      <ChartLabel {...props} style={{ fill: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--Color--100 */ }} />
+      <ChartLabel {...props} style={{ fill: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--Color--100 */ }} />
     </Link>
   ) : (
-    <ChartLabel {...props} style={{ fill: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--Color--100 */ }} />
+    <ChartLabel {...props} style={{ fill: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--Color--100 */ }} />
   )
 }
 
@@ -150,10 +150,10 @@ export function AcmDonutChart(props: {
               style={[
                 {
                   fontSize: '24px',
-                  fill: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--Color--100 */, // title color
+                  fill: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--Color--100 */, // title color
                 },
                 {
-                  fill: 'var(--pf-v5-chart-donut--label--subtitle--Fill)', // subtitle color
+                  fill: 'var(--pf-v6-chart-donut--label--subtitle--Fill)', // subtitle color
                 },
               ]}
             />
@@ -171,12 +171,12 @@ export function AcmDonutChart(props: {
   )
 }
 
-const criticalColorClass = "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--palette--red-200 */
-const importantColorClass = "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--palette--orange-400 */
-const moderateColorClass = "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--palette--gold-400 */
-const lowColorClass = "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--palette--black-500 */
-const successColorClass = "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--palette--blue-300 */
-const unknownColorClass = "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--palette--black-300 */
+const criticalColorClass = "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--palette--red-200 */
+const importantColorClass = "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--palette--orange-400 */
+const moderateColorClass = "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--palette--gold-400 */
+const lowColorClass = "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--palette--black-500 */
+const successColorClass = "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--palette--blue-300 */
+const unknownColorClass = "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--palette--black-300 */
 
 export const colorThemes = {
   criticalImportantSuccess: [criticalColorClass, importantColorClass, successColorClass],

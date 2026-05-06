@@ -106,7 +106,7 @@ export function ClusterDestroy({
                 <LogsDownloadButton
                   id="cluster-logs-button"
                   agentClusterInstall={agentClusterInstall}
-                  variant={ButtonVariant.link}
+                  variant={ButtonVariant.link as any}
                 />
               )
             ))}

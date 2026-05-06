@@ -589,7 +589,7 @@ export function ClusterPoolsTable(props: {
 }
 
 const table = css({
-  '& .pf-v5-c-table tr > *:first-child': {
+  '& .pf-v6-c-table tr > *:first-child': {
     paddingLeft: '0 !important',
   },
 })

@@ -30,7 +30,7 @@ export const IdentityStatus = ({ identity }: IdentityStatusProps) => {
     return (
       <Label variant="outline">
         <span style={{ paddingRight: '8px' }}>
-          <CheckCircleIcon style={{ color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--success-color--100 */ }} />
+          <CheckCircleIcon style={{ color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--success-color--100 */ }} />
         </span>
         Active
       </Label>
@@ -39,7 +39,7 @@ export const IdentityStatus = ({ identity }: IdentityStatusProps) => {
     return (
       <Label variant="outline">
         <span style={{ paddingRight: '8px' }}>
-          <ExclamationCircleIcon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--danger-color--100 */ />
+          <ExclamationCircleIcon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--danger-color--100 */ />
         </span>
         Inactive
       </Label>

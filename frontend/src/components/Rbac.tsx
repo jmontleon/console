@@ -185,7 +185,7 @@ export function RbacButton(props: RbacButtonProps) {
       tooltip={isDisabled ? t('rbac.unauthorized') : ''}
       className={css({
         '& svg': {
-          fill: isDisabled ? "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--disabled-color--200 */ : "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--primary-color--100 */,
+          fill: isDisabled ? "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--disabled-color--200 */ : "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--primary-color--100 */,
         },
       })}
     />

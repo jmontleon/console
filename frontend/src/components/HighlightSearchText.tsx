@@ -19,14 +19,14 @@ const buttonClass = css({
   margin: '0 2px',
   minWidth: '16px',
   // Higher specificity to override PatternFly button styles
-  '&.pf-v5-c-button.pf-m-plain': {
+  '&.pf-v6-c-button.pf-m-plain': {
     padding: '4px 0px',
     lineHeight: '10px',
   },
 })
 
 const highlightClass = css({
-  color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--link--Color */,
+  color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--link--Color */,
   textDecoration: 'underline',
   background: 'none',
   fontWeight: 600,
@@ -37,7 +37,7 @@ const highlightClass = css({
 })
 
 const linkClass = css({
-  color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--link--Color */,
+  color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--link--Color */,
   textDecoration: 'underline',
   background: 'none',
   fontWeight: 'normal',

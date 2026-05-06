@@ -62,7 +62,7 @@ const accordionItemKind = css({
 const accordionItemGroup = css({
   marginLeft: '10px',
   fontSize: "var(--pf-t--global--font--size--sm)",
-  color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--Color--200 */,
+  color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--Color--200 */,
 })
 
 function RenderAccordionItem(
@@ -385,7 +385,7 @@ export default function SearchResults(
                   'Related Kubernetes resources can be displayed to help aid in the correlation of data from one object to another.'
                 )}
               >
-                <OutlinedQuestionCircleIcon color={"var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--Color--200 */} />
+                <OutlinedQuestionCircleIcon color={"var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--Color--200 */} />
               </Tooltip>
             </div>
             {isRelatedSectionOpen && (

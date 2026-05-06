@@ -26,12 +26,14 @@ describe('AcmFeedbackModal', () => {
     const { getByText } = render(<AcmFeedbackModal />)
     userEvent.click(screen.getByRole('button', { name: /Feedback/i }))
 
-    userEvent.click(getByText(/share feedback/i))
+    const shareFeedbackInput = document.querySelector('#feedback-card-1') || getByText(/share feedback/i)
+    userEvent.click(shareFeedbackInput)
     expect(window.open).toHaveBeenCalledWith(
       `https://console.redhat.com/self-managed-feedback-form?source=acm&version=${DOC_VERSION}`,
       '_blank'
     )
-    userEvent.click(getByText(/support case/i))
+    const supportCaseInput = document.querySelector('#open-support-case-card-1') || getByText(/support case/i)
+    userEvent.click(supportCaseInput)
     expect(window.open).toHaveBeenCalledWith(
       'https://access.redhat.com/support/cases/#/case/new/open-case?caseCreate=true',
       '_blank'

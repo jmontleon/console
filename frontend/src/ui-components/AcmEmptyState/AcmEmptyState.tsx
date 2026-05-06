@@ -4,7 +4,6 @@ import {
   EmptyState,
   EmptyStateBody,
   EmptyStateVariant,
-  EmptyStateIcon,
   EmptyStateActions,
   EmptyStateFooter,
 } from '@patternfly/react-core'
@@ -24,12 +23,7 @@ export function AcmEmptyState(props: {
   const { loadCompleted } = useContext(dataContext)
 
   return loadCompleted || props.ignoreLoading ? (
-    <EmptyState  headingLevel="h4"   titleText={<>{props.title}</>} variant={EmptyStateVariant.lg}>
-      {props.showSearchIcon ? (
-        <EmptyStateIcon icon={SearchIcon}></EmptyStateIcon>
-      ) : (
-        <EmptyStateIcon icon={CubesIcon}></EmptyStateIcon>
-      )}
+    <EmptyState  headingLevel="h4"   titleText={<>{props.title}</>} variant={EmptyStateVariant.lg} icon={props.showSearchIcon ? SearchIcon : CubesIcon}>
       <EmptyStateBody>{props.message}</EmptyStateBody>
       <EmptyStateFooter>
         <EmptyStateActions>{props.action}</EmptyStateActions>

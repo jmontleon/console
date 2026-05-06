@@ -31,7 +31,7 @@ export default function Overview() {
     <AcmPage
       header={
         <div>
-          <div style={{ borderBottom: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--BorderColor--100 */ }}>
+          <div style={{ borderBottom: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--BorderColor--100 */ }}>
             <AcmPageHeader
               title={t('Overview')}
               searchbar={<ReuseableSearchbar />}

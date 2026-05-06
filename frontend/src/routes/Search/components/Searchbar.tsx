@@ -215,7 +215,7 @@ export function Searchbar(props: Readonly<SearchbarProps>) {
     const mark = (
       <mark
         style={{
-          color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--link--Color */,
+          color: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--link--Color */,
           textDecoration: 'underline',
           background: 'none',
           fontWeight: 600,
@@ -535,7 +535,7 @@ export function Searchbar(props: Readonly<SearchbarProps>) {
           isDisabled={currentQuery === '' || currentQuery.endsWith(':')}
          />
         <Divider orientation={{ default: 'vertical' }} />
-        <Button icon={<HelpIcon color={"var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--active-color--100 */} />} isInline variant="plain" onClick={toggleInfoModal} aria-label={t('Search help modal toggle')} />
+        <Button icon={<HelpIcon color={"var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v6-global--active-color--100 */} />} isInline variant="plain" onClick={toggleInfoModal} aria-label={t('Search help modal toggle')} />
         {setSaveSearch && (
           <>
             <Divider orientation={{ default: 'vertical' }} />
